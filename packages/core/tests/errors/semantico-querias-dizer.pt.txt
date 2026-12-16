@@ -1,0 +1,11 @@
+Erro semântico em semantico-querias-dizer.vx:2:1
+  2 | mostar(contador)
+      ^^^^^^
+'mostar' não foi declarado.
+Dica: Querias dizer 'mostrar'?
+
+Erro semântico em semantico-querias-dizer.vx:3:9
+  3 | mostrar(contadro)
+              ^^^^^^^^
+'contadro' não foi declarado.
+Dica: Querias dizer 'contador'?

@@ -1,0 +1,7 @@
+Erro de execução em execucao-divisao-pilha.vx:2:12
+  2 |   retornar a / b
+                 ^^^^^
+Divisão por zero.
+Pilha de chamadas:
+  em dividir (execucao-divisao-pilha.vx:5:12)
+  em media (execucao-divisao-pilha.vx:7:9)

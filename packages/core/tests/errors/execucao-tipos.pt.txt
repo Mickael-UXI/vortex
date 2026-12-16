@@ -1,0 +1,5 @@
+Erro de execução em execucao-tipos.vx:2:9
+  2 | mostrar("Idade: " + idade)
+              ^^^^^^^^^^^^^^^^^
+Não é possível usar '+' entre texto e número.
+Dica: Converte o valor com texto(x) antes de o juntar a um texto.

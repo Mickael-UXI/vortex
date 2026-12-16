@@ -1,0 +1,29 @@
+função fib(n) {
+  se n < 2 { retornar n }
+  retornar fib(n - 1) + fib(n - 2)
+}
+
+função mdc(a, b) {
+  se b == 0 { retornar a }
+  retornar mdc(b, a % b)
+}
+
+função par(n) {
+  se n == 0 { retornar verdadeiro }
+  retornar impar(n - 1)
+}
+
+função impar(n) {
+  se n == 0 { retornar falso }
+  retornar par(n - 1)
+}
+
+função hanoi(n) {
+  se n == 0 { retornar 0 }
+  retornar 2 * hanoi(n - 1) + 1
+}
+
+para i em intervalo(0, 10) { mostrar(fib(i)) }
+mostrar(mdc(48, 18), mdc(17, 5))
+mostrar(par(10), impar(10), par(7))
+mostrar(hanoi(10))

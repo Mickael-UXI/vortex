@@ -1,0 +1,4 @@
+Erro de execução em execucao-indice.vx:2:15
+  2 | mostrar(lista[3])
+                    ^
+Índice 3 fora do intervalo (tamanho 3).

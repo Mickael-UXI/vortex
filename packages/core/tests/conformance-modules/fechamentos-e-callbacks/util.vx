@@ -1,0 +1,15 @@
+importar "lista" como l
+
+exportar função dobrar_todos(xs) {
+  retornar l.mapear(xs, função(x) { retornar x * 2 })
+}
+
+exportar função aplicar(f, x) { retornar f(x) }
+
+exportar função fabrica(inicio) {
+  variável atual = inicio
+  retornar função() {
+    atual = atual + 1
+    retornar atual
+  }
+}

@@ -1,0 +1,13 @@
+importar "lista" como l
+
+variável numeros = [5, 3, 8, 1]
+l.adicionar(numeros, 9)
+mostrar(numeros)
+mostrar(l.remover(numeros, 0), numeros)
+mostrar(l.ordenar(numeros), numeros)
+mostrar(l.inverter(numeros))
+mostrar(l.mapear(numeros, função(n) { retornar n * n }))
+mostrar(l.filtrar(numeros, função(n) { retornar n > 3 }))
+mostrar(l.reduzir(numeros, função(soma, n) { retornar soma + n }, 0))
+constante palavras = ["pera", "Maçã", "uva"]
+mostrar(l.ordenar(palavras))

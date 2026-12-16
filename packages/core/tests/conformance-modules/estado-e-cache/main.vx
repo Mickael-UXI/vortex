@@ -1,0 +1,8 @@
+mostrar("início")
+importar "./contador" como a
+importar "./contador" como b
+mostrar(a == b)
+a.incrementar()
+a.incrementar()
+mostrar(b.incrementar())
+mostrar(a.valor)

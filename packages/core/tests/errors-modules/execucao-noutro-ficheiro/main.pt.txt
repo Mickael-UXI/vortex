@@ -1,0 +1,7 @@
+Erro de execução em util.vx:2:12
+  2 |   retornar a / b
+                 ^^^^^
+Divisão por zero.
+Pilha de chamadas:
+  em dividir (main.vx:4:12)
+  em media (main.vx:7:9)

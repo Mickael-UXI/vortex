@@ -1,0 +1,4 @@
+Runtime error in execucao-indice.vx:2:15
+  2 | mostrar(lista[3])
+                    ^
+Index 3 is out of range (length 3).

@@ -1,0 +1,5 @@
+importar { mapear } de "lista"
+função inverso(x) {
+  retornar 1 / x
+}
+mostrar(mapear([2, 1, 0], inverso))

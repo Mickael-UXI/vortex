@@ -1,0 +1,5 @@
+Erro de execução em execucao-juntar-numero.vx:2:9
+  2 | mostrar(juntar(["a", 2, "c"], ", "))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+juntar(): o elemento 1 da lista é número, mas só se juntam textos.
+Dica: Converte os elementos com texto(x) antes de os juntar.

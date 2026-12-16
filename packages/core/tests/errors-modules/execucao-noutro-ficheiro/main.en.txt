@@ -1,0 +1,7 @@
+Runtime error in util.vx:2:12
+  2 |   retornar a / b
+                 ^^^^^
+Division by zero.
+Call stack:
+  at dividir (main.vx:4:12)
+  at media (main.vx:7:9)

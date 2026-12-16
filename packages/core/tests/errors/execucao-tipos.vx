@@ -1,0 +1,2 @@
+variável idade = 30
+mostrar("Idade: " + idade)

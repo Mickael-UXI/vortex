@@ -1,0 +1,18 @@
+// Truthiness: only falso and nulo are false.
+mostrar(não 0, não "", não [], não nulo, não falso)
+mostrar(nulo ou 5, 0 ou 5, falso e 1, 1 e 2)
+
+// Strict equality and identity.
+mostrar(1 == "1", 0 == falso, nulo == nulo, "a" == "a")
+constante lista = [1, 2]
+mostrar(lista == lista, lista == [1, 2])
+
+// Number formatting and arithmetic.
+mostrar(7 / 2, 7 % 3, -7 % 3, 0.1 + 0.2, 2 + 3 * 4, (2 + 3) * 4)
+mostrar(-0, 0 * -1)
+
+// Texts.
+mostrar("a" + "b", "a" < "b", "Z" < "a", tamanho("😀"))
+mostrar("1 + 2 = {1 + 2}", "\{literal\}", "tab\there")
+mostrar(tipo(1), tipo("a"), tipo(nulo), tipo([]), tipo(({})), tipo(mostrar))
+mostrar(numero(" 12.5 "), numero("abc"), texto(120) + "!")

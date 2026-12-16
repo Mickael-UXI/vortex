@@ -1,0 +1,4 @@
+função contar(n) {
+  retornar contar(n + 1)
+}
+contar(0)

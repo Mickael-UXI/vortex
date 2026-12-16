@@ -1,0 +1,5 @@
+Semantic error in main.vx:2:10
+  2 | importar "./util/falta" como f
+               ^^^^^^^^^^^^^^
+Module "./util/falta" was not found.
+Hint: Paths starting with './' or '../' are relative to the importing file; the '.vx' extension is optional.

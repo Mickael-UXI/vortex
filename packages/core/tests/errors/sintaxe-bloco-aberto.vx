@@ -1,0 +1,2 @@
+função saudar(quem) {
+  mostrar("Olá, " + quem)

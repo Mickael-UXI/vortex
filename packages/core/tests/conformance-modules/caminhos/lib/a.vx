@@ -1,0 +1,3 @@
+importar "../b" como b
+importar "/lib/c" como c
+exportar função ambos() { retornar b.nome + "+" + c.nome }

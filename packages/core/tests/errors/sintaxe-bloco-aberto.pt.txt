@@ -1,0 +1,5 @@
+Erro de sintaxe em sintaxe-bloco-aberto.vx:3:1
+  3 |
+      ^
+Esperava '}' mas encontrei o fim do ficheiro.
+Dica: Verifica se todos os blocos '{' têm o '}' correspondente.

@@ -1,0 +1,11 @@
+para n em intervalo(1, 16) {
+  se n % 15 == 0 {
+    mostrar("FizzBuzz")
+  } senão se n % 3 == 0 {
+    mostrar("Fizz")
+  } senão se n % 5 == 0 {
+    mostrar("Buzz")
+  } senão {
+    mostrar(n)
+  }
+}

@@ -1,0 +1,5 @@
+Erro semântico em semantico-membro-inexistente.vx:1:12
+  1 | importar { raiiz, PI } de "matematica"
+                 ^^^^^
+O módulo 'matematica' não exporta 'raiiz'.
+Dica: Querias dizer 'raiz'?

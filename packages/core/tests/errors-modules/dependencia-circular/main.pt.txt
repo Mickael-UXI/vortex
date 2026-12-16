@@ -1,0 +1,5 @@
+Erro semântico em b.vx:1:10
+  1 | importar "./a"
+               ^^^^^
+Dependência circular: a.vx → b.vx → a.vx
+Dica: Move o código partilhado para um terceiro módulo que os outros dois importem.

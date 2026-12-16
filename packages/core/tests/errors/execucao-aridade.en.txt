@@ -1,0 +1,4 @@
+Runtime error in execucao-aridade.vx:4:14
+  4 | mostrar(somar(1))
+                   ^^^
+Function 'somar' expects 2 arguments but received 1.

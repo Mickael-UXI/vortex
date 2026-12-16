@@ -1,0 +1,2 @@
+importar { ordenar } de "lista"
+mostrar(ordenar([3, "dois", 1]))

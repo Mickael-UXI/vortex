@@ -1,0 +1,2 @@
+importar "texto" como t
+mostrar(t.maiusculs("olá"))

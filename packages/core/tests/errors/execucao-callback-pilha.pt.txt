@@ -1,0 +1,6 @@
+Erro de execução em execucao-callback-pilha.vx:3:12
+  3 |   retornar 1 / x
+                 ^^^^^
+Divisão por zero.
+Pilha de chamadas:
+  em inverso (execucao-callback-pilha.vx:5:9)

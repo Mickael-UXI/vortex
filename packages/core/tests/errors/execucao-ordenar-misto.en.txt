@@ -1,0 +1,5 @@
+Runtime error in execucao-ordenar-misto.vx:2:9
+  2 | mostrar(ordenar([3, "dois", 1]))
+              ^^^^^^^^^^^^^^^^^^^^^^^
+sort(): the list mixes number and text.
+Hint: Use a list of only numbers or only texts.

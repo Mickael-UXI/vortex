@@ -1,0 +1,18 @@
+Erro de execução em execucao-recursao-infinita.vx:2:12
+  2 |   retornar contar(n + 1)
+                 ^^^^^^^^^^^^^
+O programa excedeu a profundidade máxima de 500 chamadas.
+Dica: Verifica se existe uma recursão sem caso de paragem.
+Pilha de chamadas:
+  em contar (execucao-recursao-infinita.vx:2:12)
+  em contar (execucao-recursao-infinita.vx:2:12)
+  em contar (execucao-recursao-infinita.vx:2:12)
+  em contar (execucao-recursao-infinita.vx:2:12)
+  em contar (execucao-recursao-infinita.vx:2:12)
+  em contar (execucao-recursao-infinita.vx:2:12)
+  em contar (execucao-recursao-infinita.vx:2:12)
+  em contar (execucao-recursao-infinita.vx:2:12)
+  ... (489 chamadas omitidas)
+  em contar (execucao-recursao-infinita.vx:2:12)
+  em contar (execucao-recursao-infinita.vx:2:12)
+  em contar (execucao-recursao-infinita.vx:4:1)

@@ -1,0 +1,3 @@
+importar "./a"
+importar "./b"
+mostrar("main")

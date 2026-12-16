@@ -1,0 +1,11 @@
+importar "texto" como t
+
+constante frase = "  Olá, Mundo da Vortex  "
+mostrar(t.aparar(frase))
+mostrar(t.maiusculas(t.aparar(frase)))
+mostrar(t.minusculas("ÀÉ"))
+constante partes = t.dividir("um,dois,três", ",")
+mostrar(partes)
+mostrar(t.juntar(partes, " + "))
+mostrar(t.contem(frase, "Mundo"), t.contem(frase, "Lua"))
+mostrar(t.substituir("a-b-c", "-", "/"))

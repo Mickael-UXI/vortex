@@ -1,0 +1,5 @@
+Semantic error in b.vx:1:10
+  1 | importar "./a"
+               ^^^^^
+Circular dependency: a.vx → b.vx → a.vx
+Hint: Move the shared code to a third module that the other two import.

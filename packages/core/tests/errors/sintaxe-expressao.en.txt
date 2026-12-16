@@ -1,0 +1,4 @@
+Syntax error in sintaxe-expressao.vx:3:14
+  3 | variável x = ;
+                   ^
+Expected an expression after '='.

@@ -1,0 +1,18 @@
+variável x = "fora"
+se verdadeiro {
+  variável x = "dentro"
+  mostrar(x)
+  se verdadeiro {
+    x = "alterado"
+  }
+  mostrar(x)
+}
+mostrar(x)
+
+variável tipo = "sombra de uma função nativa"
+mostrar(tipo)
+
+para i em [1, 2] {
+  i = i * 10
+  mostrar(i)
+}

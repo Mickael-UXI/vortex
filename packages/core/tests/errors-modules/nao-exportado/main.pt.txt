@@ -1,0 +1,5 @@
+Erro semântico em main.vx:1:12
+  1 | importar { segredo, dobro } de "./util"
+                 ^^^^^^^
+O módulo './util' não exporta 'segredo'.
+Dica: 'segredo' existe nesse módulo, mas não está exportado: acrescenta 'exportar' à declaração.

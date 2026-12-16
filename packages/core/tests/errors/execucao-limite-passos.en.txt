@@ -1,0 +1,5 @@
+Runtime error in execucao-limite-passos.vx:1:1
+  1 | enquanto verdadeiro {
+      ^^^^^^^^^^^^^^^^^^^^^
+The program exceeded the limit of 5000000 steps.
+Hint: Check whether a loop never ends.

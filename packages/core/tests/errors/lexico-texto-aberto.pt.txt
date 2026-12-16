@@ -1,0 +1,5 @@
+Erro léxico em lexico-texto-aberto.vx:1:9
+  1 | mostrar("Olá, mundo)
+              ^
+Texto não terminado.
+Dica: Fecha o texto com aspas duplas na mesma linha; usa \n para quebras de linha.

@@ -1,0 +1,5 @@
+Lexical error in lexico-texto-aberto.vx:1:9
+  1 | mostrar("Olá, mundo)
+              ^
+Unterminated string.
+Hint: Close the string with a double quote on the same line; use \n for line breaks.

@@ -1,0 +1,5 @@
+Erro semântico em semantico-modulo-inexistente.vx:1:10
+  1 | importar "matematic"
+               ^^^^^^^^^^^
+O módulo 'matematic' não existe na biblioteca padrão.
+Dica: Querias dizer 'matematica'?

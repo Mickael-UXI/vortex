@@ -1,0 +1,5 @@
+Erro de execução em execucao-ordenar-misto.vx:2:9
+  2 | mostrar(ordenar([3, "dois", 1]))
+              ^^^^^^^^^^^^^^^^^^^^^^^
+ordenar(): a lista mistura número e texto.
+Dica: Usa uma lista só de números ou só de textos.

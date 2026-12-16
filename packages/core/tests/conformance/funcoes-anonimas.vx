@@ -1,0 +1,22 @@
+constante somar = função(a, b = 10) { retornar a + b }
+mostrar(somar(1), somar(1, 2))
+
+função criar_contador() {
+  variável n = 0
+  retornar função() {
+    n = n + 1
+    retornar n
+  }
+}
+constante c1 = criar_contador()
+constante c2 = criar_contador()
+mostrar(c1(), c1(), c2())
+
+mostrar(função(x) { retornar x * 3 }(14))
+
+constante fat = função(n) {
+  se n <= 1 { retornar 1 }
+  retornar n * fat(n - 1)
+}
+mostrar(fat(6))
+mostrar(somar, tipo(somar))

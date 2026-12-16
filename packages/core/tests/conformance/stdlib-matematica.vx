@@ -1,0 +1,9 @@
+importar { raiz, potencia, absoluto, arredondar, piso, teto, minimo, maximo, PI } de "matematica"
+
+mostrar(raiz(81))
+mostrar(potencia(2, 8))
+mostrar(absoluto(-7.5))
+mostrar(arredondar(2.5), arredondar(-2.5), arredondar(2.4))
+mostrar(piso(-0.5), teto(-0.5))
+mostrar(minimo(4, 2, 9), maximo(4, 2, 9))
+mostrar(arredondar(PI * 100) / 100)

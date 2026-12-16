@@ -1,0 +1,22 @@
+variável contador = 0
+enquanto contador < 3 {
+  contador = contador + 1
+  se contador == 2 { continuar }
+  mostrar(contador)
+}
+
+para i em intervalo(0, 3) {
+  para j em intervalo(0, 3) {
+    se j == 1 { continuar }
+    se j == 2 { parar }
+    mostrar(i, j)
+  }
+}
+
+variável soma = 0
+para x em [10, 20, 30] { soma = soma + x }
+mostrar("soma:", soma)
+
+para letra em "abc" { mostrar(letra) }
+para chave em ({"z": 1, "a": 2}) { mostrar(chave) }
+mostrar(intervalo(10, 0, -3))

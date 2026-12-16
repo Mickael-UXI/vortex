@@ -1,0 +1,6 @@
+importar "./geometria" como g
+importar { saudacao } de "./texto/util"
+
+mostrar(saudacao("Mundo"))
+mostrar(g.area_retangulo(3, 4))
+mostrar(g.PI_APROX)

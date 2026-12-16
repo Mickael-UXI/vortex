@@ -1,0 +1,2 @@
+mostrar("antes")
+importar "./util/falta" como f

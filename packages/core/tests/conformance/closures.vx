@@ -1,0 +1,25 @@
+função criar_contador(inicio = 0) {
+  variável n = inicio
+  função incrementar() {
+    n = n + 1
+    retornar n
+  }
+  retornar incrementar
+}
+
+constante a = criar_contador()
+constante b = criar_contador(10)
+mostrar(a(), a(), b(), a(), b())
+
+função aplicar(f, x) { retornar f(f(x)) }
+função dobro(n) { retornar n * 2 }
+mostrar(aplicar(dobro, 3))
+
+constante fs = [nulo, nulo, nulo]
+para i em intervalo(0, 3) {
+  função multiplicar() { retornar i * 100 }
+  fs[i] = multiplicar
+}
+mostrar(fs[0](), fs[1](), fs[2]())
+
+mostrar(dobro, [dobro], tipo(dobro), dobro == dobro, dobro == aplicar)

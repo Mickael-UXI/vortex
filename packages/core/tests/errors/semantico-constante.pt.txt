@@ -1,0 +1,5 @@
+Erro semântico em semantico-constante.vx:2:1
+  2 | PI = 3
+      ^^
+Não é possível atribuir a 'PI': é uma constante.
+Dica: Declara-a com 'variável' se o valor precisa de mudar.

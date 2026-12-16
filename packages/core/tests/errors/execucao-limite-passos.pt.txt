@@ -1,0 +1,5 @@
+Erro de execução em execucao-limite-passos.vx:1:1
+  1 | enquanto verdadeiro {
+      ^^^^^^^^^^^^^^^^^^^^^
+O programa excedeu o limite de 5000000 passos.
+Dica: Verifica se existe um ciclo que nunca termina.

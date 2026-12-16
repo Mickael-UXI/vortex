@@ -1,0 +1,11 @@
+Semantic error in semantico-querias-dizer.vx:2:1
+  2 | mostar(contador)
+      ^^^^^^
+'mostar' is not declared.
+Hint: Did you mean 'mostrar'?
+
+Semantic error in semantico-querias-dizer.vx:3:9
+  3 | mostrar(contadro)
+              ^^^^^^^^
+'contadro' is not declared.
+Hint: Did you mean 'contador'?

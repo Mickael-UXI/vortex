@@ -1,0 +1,4 @@
+função somar(a, b) {
+  retornar a + b
+}
+mostrar(somar(1))

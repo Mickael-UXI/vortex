@@ -1,0 +1,4 @@
+import { greet } from "./lib/hello"
+import "./lib/hello" as h
+print(greet("World"))
+print(h.VERSION)

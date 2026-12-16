@@ -1,0 +1,5 @@
+Semantic error in semantico-membro-inexistente.vx:1:12
+  1 | importar { raiiz, PI } de "matematica"
+                 ^^^^^
+Module 'matematica' does not export 'raiiz'.
+Hint: Did you mean 'raiz'?

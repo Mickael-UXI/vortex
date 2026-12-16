@@ -1,0 +1,6 @@
+Runtime error in execucao-callback-pilha.vx:3:12
+  3 |   retornar 1 / x
+                 ^^^^^
+Division by zero.
+Call stack:
+  at inverso (execucao-callback-pilha.vx:5:9)

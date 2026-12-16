@@ -1,0 +1,7 @@
+função dividir(a, b) {
+  retornar a / b
+}
+função media(total, n) {
+  retornar dividir(total, n)
+}
+mostrar(media(10, 0))

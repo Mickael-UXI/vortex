@@ -1,0 +1,13 @@
+const name = "World"
+let counter = 0
+while counter < 3 {
+  counter = counter + 1
+  if counter == 2 { continue }
+  print("round", counter)
+}
+for i in range(0, 2) { print("i =", i) }
+if not (counter > 5) and true {
+  print("done, {name}")
+} else {
+  print("unreachable")
+}

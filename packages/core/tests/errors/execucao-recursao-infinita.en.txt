@@ -1,0 +1,18 @@
+Runtime error in execucao-recursao-infinita.vx:2:12
+  2 |   retornar contar(n + 1)
+                 ^^^^^^^^^^^^^
+The program exceeded the maximum call depth of 500.
+Hint: Check whether a recursion has no base case.
+Call stack:
+  at contar (execucao-recursao-infinita.vx:2:12)
+  at contar (execucao-recursao-infinita.vx:2:12)
+  at contar (execucao-recursao-infinita.vx:2:12)
+  at contar (execucao-recursao-infinita.vx:2:12)
+  at contar (execucao-recursao-infinita.vx:2:12)
+  at contar (execucao-recursao-infinita.vx:2:12)
+  at contar (execucao-recursao-infinita.vx:2:12)
+  at contar (execucao-recursao-infinita.vx:2:12)
+  ... (489 calls omitted)
+  at contar (execucao-recursao-infinita.vx:2:12)
+  at contar (execucao-recursao-infinita.vx:2:12)
+  at contar (execucao-recursao-infinita.vx:4:1)

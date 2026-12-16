@@ -1,0 +1,2 @@
+importar "./lib/a" como a
+mostrar(a.ambos())

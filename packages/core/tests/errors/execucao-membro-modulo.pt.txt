@@ -1,0 +1,5 @@
+Erro de execução em execucao-membro-modulo.vx:2:11
+  2 | mostrar(t.maiusculs("olá"))
+                ^^^^^^^^^
+O módulo 'texto' não tem o membro 'maiusculs'.
+Dica: Querias dizer 'maiusculas'?

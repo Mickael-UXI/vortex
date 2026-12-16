@@ -1,0 +1,24 @@
+// Target example of the specification (without the maths module, which arrives in Phase 6).
+constante nome = "Mundo"
+
+função saudar(quem, vezes = 1) {
+  para i em intervalo(0, vezes) {
+    mostrar("Olá, " + quem + "!")
+  }
+}
+
+função fatorial(n) {
+  se n <= 1 { retornar 1 }
+  retornar n * fatorial(n - 1)
+}
+
+saudar(nome, 2)
+saudar("Ana")
+mostrar(fatorial(5))              // 120
+
+variável contador = 0
+enquanto contador < 3 {
+  contador = contador + 1
+  se contador == 2 { continuar }
+  mostrar(contador)
+}

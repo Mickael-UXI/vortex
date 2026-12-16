@@ -1,0 +1,7 @@
+mostrar("contador carregado")
+variável total = 0
+exportar variável valor = 0
+exportar função incrementar() {
+  total = total + 1
+  retornar total
+}

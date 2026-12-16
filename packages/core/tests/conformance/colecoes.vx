@@ -1,0 +1,20 @@
+variável l = [1, 2, 3]
+l[1] = 20
+mostrar(l, tamanho(l))
+
+variável m = {"a": 1}
+m["b"] = 2
+m.c = 3
+m.a = m.a + 10
+mostrar(m, tamanho(m))
+mostrar(m.inexistente, m["outra"])
+
+constante dados = {"nomes": ["Ana", "Rui"], "idade": {"Ana": 30}}
+dados.idade.Rui = 25
+mostrar(dados)
+mostrar(dados.nomes[1], dados["idade"]["Ana"], "abc"[2])
+
+variável a = [1]
+a[0] = a
+mostrar(a)
+mostrar(["aspas \"x\"", "linha\nnova"])

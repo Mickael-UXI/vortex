@@ -1,0 +1,2 @@
+exportar função dobro(n) { retornar n * 2 }
+constante segredo = 1

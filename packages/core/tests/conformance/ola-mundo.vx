@@ -1,0 +1,5 @@
+// Hello world, Portuguese and English spellings mixed.
+constante nome = "Mundo"
+mostrar("Olá, {nome}!")
+print("Hello, {nome}!")
+mostrar(1 + 2, "três", verdadeiro, nulo)

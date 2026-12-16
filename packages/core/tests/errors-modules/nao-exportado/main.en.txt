@@ -1,0 +1,5 @@
+Semantic error in main.vx:1:12
+  1 | importar { segredo, dobro } de "./util"
+                 ^^^^^^^
+Module './util' does not export 'segredo'.
+Hint: 'segredo' exists in that module but is not exported: add 'export' to its declaration.

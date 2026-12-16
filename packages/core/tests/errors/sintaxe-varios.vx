@@ -1,0 +1,4 @@
+variável a = ;
+mostrar(a b)
+constante c
+mostrar("fim")

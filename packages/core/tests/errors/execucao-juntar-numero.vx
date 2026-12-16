@@ -1,0 +1,2 @@
+importar { juntar } de "texto"
+mostrar(juntar(["a", 2, "c"], ", "))

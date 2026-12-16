@@ -1,0 +1,7 @@
+Runtime error in execucao-divisao-pilha.vx:2:12
+  2 |   retornar a / b
+                 ^^^^^
+Division by zero.
+Call stack:
+  at dividir (execucao-divisao-pilha.vx:5:12)
+  at media (execucao-divisao-pilha.vx:7:9)

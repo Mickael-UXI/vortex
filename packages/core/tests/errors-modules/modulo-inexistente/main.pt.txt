@@ -1,0 +1,5 @@
+Erro semântico em main.vx:2:10
+  2 | importar "./util/falta" como f
+               ^^^^^^^^^^^^^^
+Não encontrei o módulo "./util/falta".
+Dica: Os caminhos './' e '../' são relativos ao ficheiro que importa; a extensão '.vx' é opcional.

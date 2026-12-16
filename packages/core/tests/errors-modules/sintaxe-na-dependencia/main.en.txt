@@ -1,0 +1,4 @@
+Syntax error in util.vx:1:24
+  1 | exportar constante x = ;
+                             ^
+Expected an expression after '='.

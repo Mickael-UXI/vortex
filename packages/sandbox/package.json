@@ -1,0 +1,42 @@
+{
+  "name": "@vortex-lang/sandbox",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runs Vortex programs in an isolated Worker with timeout, cancellation and streaming output. Works in Node and in browsers.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    },
+    "./web": {
+      "types": "./dist/web.d.ts",
+      "import": "./dist/web.js"
+    },
+    "./web-worker": {
+      "types": "./dist/web-worker.d.ts",
+      "import": "./dist/web-worker.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@vortex-lang/core": "*"
+  }
+}

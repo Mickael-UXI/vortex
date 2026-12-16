@@ -1,0 +1,8 @@
+import { sqrt } from "math"
+import "text" as t
+import "list" as l
+
+let words = t.split("b a c", " ")
+print(l.sort(words), t.upper("ok"))
+print(sqrt(49), l.map([1, 2], fn(x) { return x + 1 }))
+print(l.reduce([1, 2, 3], function(a, x) { return a * x }, 1))

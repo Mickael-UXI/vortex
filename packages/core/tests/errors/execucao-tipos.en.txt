@@ -1,0 +1,5 @@
+Runtime error in execucao-tipos.vx:2:9
+  2 | mostrar("Idade: " + idade)
+              ^^^^^^^^^^^^^^^^^
+Cannot use '+' between text and number.
+Hint: Convert the value with string(x) before joining it to a text.

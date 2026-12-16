@@ -1,0 +1,15 @@
+Erro de sintaxe em sintaxe-varios.vx:1:14
+  1 | variável a = ;
+                   ^
+Esperava uma expressão depois de '='.
+
+Erro de sintaxe em sintaxe-varios.vx:2:11
+  2 | mostrar(a b)
+                ^
+Esperava ')' mas encontrei 'b'.
+
+Erro de sintaxe em sintaxe-varios.vx:3:11
+  3 | constante c
+                ^
+A constante 'c' precisa de um valor inicial.
+Dica: Escreve: constante c = valor

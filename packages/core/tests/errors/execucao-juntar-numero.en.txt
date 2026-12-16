@@ -1,0 +1,5 @@
+Runtime error in execucao-juntar-numero.vx:2:9
+  2 | mostrar(juntar(["a", 2, "c"], ", "))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+join(): element 1 of the list is number, but only texts can be joined.
+Hint: Convert the elements with string(x) before joining them.

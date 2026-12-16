@@ -1,0 +1,5 @@
+Erro léxico em lexico-caractere.vx:1:20
+  1 | variável preço = 5 # comentário
+                         ^
+Caractere inesperado '#'.
+Dica: Os comentários começam com //.

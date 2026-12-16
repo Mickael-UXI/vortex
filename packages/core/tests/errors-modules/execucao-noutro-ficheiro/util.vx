@@ -1,0 +1,3 @@
+exportar função dividir(a, b) {
+  retornar a / b
+}

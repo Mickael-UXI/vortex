@@ -1,0 +1,7 @@
+[1, 20, 3] 3
+{"a": 11, "b": 2, "c": 3} 3
+nulo nulo
+{"nomes": ["Ana", "Rui"], "idade": {"Ana": 30, "Rui": 25}}
+Rui 30 c
+[[...]]
+["aspas \"x\"", "linha\nnova"]

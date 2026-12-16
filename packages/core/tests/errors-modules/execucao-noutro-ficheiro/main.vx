@@ -1,0 +1,7 @@
+importar { dividir } de "./util"
+
+função media(a, b) {
+  retornar dividir(a + b, 0)
+}
+
+mostrar(media(1, 2))

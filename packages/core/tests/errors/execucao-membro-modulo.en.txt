@@ -1,0 +1,5 @@
+Runtime error in execucao-membro-modulo.vx:2:11
+  2 | mostrar(t.maiusculs("olá"))
+                ^^^^^^^^^
+Module 'text' has no member 'maiusculs'.
+Hint: Did you mean 'maiusculas'?

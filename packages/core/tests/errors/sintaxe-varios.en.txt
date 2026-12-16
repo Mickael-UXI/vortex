@@ -1,0 +1,15 @@
+Syntax error in sintaxe-varios.vx:1:14
+  1 | variável a = ;
+                   ^
+Expected an expression after '='.
+
+Syntax error in sintaxe-varios.vx:2:11
+  2 | mostrar(a b)
+                ^
+Expected ')' but found 'b'.
+
+Syntax error in sintaxe-varios.vx:3:11
+  3 | constante c
+                ^
+The constant 'c' needs an initial value.
+Hint: Write: const c = value

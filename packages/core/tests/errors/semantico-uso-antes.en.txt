@@ -1,0 +1,5 @@
+Semantic error in semantico-uso-antes.vx:1:9
+  1 | mostrar(total)
+              ^^^^^
+'total' is used before it is declared (declaration on line 2).
+Hint: Move the declaration above its first use.

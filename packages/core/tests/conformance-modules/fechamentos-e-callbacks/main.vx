@@ -1,0 +1,7 @@
+importar { dobrar_todos, aplicar, fabrica } de "./util"
+
+mostrar(dobrar_todos([1, 2, 3]))
+mostrar(aplicar(função(n) { retornar n + 10 }, 5))
+constante proximo = fabrica(10)
+proximo()
+mostrar(proximo())

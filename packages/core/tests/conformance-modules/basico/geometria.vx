@@ -1,0 +1,2 @@
+exportar constante PI_APROX = 3.14
+exportar função area_retangulo(a, b) { retornar a * b }
