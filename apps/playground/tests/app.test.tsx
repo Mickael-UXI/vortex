@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { App } from "../src/App.js";
 import { EXAMPLES } from "../src/lib/examples-data.js";
@@ -501,5 +501,168 @@ describe("App: accessibility", () => {
       const panel = tab.getAttribute("aria-controls");
       expect(panel).toBeTruthy();
     }
+  });
+});
+
+describe("App: saved program and files", () => {
+  const stored = (text: string, lang = "pt"): string =>
+    JSON.stringify({ l: lang, a: 0, f: [["main.vx", text]] });
+  const memory = (initial?: string): Storage & { raw: () => string | null } => {
+    let value = initial ?? null;
+    return {
+      getItem: () => value,
+      setItem: (_key: string, next: string) => {
+        value = next;
+      },
+      raw: () => value,
+    } as unknown as Storage & { raw: () => string | null };
+  };
+  const openInput = (): HTMLInputElement => {
+    const input = document.querySelector<HTMLInputElement>('input[type="file"]');
+    if (input === null) {
+      throw new Error("file input not found");
+    }
+    return input;
+  };
+  const choose = (...files: File[]): void => {
+    fireEvent.change(openInput(), { target: { files } });
+  };
+
+  it("reopens the program saved by the last visit", () => {
+    render(
+      <App
+        workerFactory={loopbackFactory()}
+        initialHash=""
+        storage={memory(stored("print(7)", "en"))}
+      />,
+    );
+    expect(area().value).toBe("print(7)");
+    expect(screen.getByLabelText("Língua dos diagnósticos")).toHaveProperty("value", "en");
+  });
+
+  it("prefers a share link to the saved program, and an invalid link to nothing at all", () => {
+    const share =
+      "#v1=" + btoa('{"l":"pt","a":0,"f":[["main.vx","mostrar(1)"]]}').replaceAll("=", "");
+    const { unmount } = render(
+      <App
+        workerFactory={loopbackFactory()}
+        initialHash={share}
+        storage={memory(stored("print(7)"))}
+      />,
+    );
+    expect(area().value).toBe("mostrar(1)");
+    unmount();
+    render(
+      <App
+        workerFactory={loopbackFactory()}
+        initialHash="#v1=%%%"
+        storage={memory(stored("print(7)"))}
+      />,
+    );
+    expect(area().value).toBe("");
+  });
+
+  it("falls back to the first example when the saved program is corrupt", () => {
+    render(<App workerFactory={loopbackFactory()} initialHash="" storage={memory("{oops")} />);
+    expect(area().value).toBe(EXAMPLES[0]?.files[0]?.text);
+  });
+
+  it("saves the program 500 ms after the last change, not before", () => {
+    vi.useFakeTimers();
+    try {
+      const storage = memory();
+      render(<App workerFactory={loopbackFactory()} initialHash="" storage={storage} />);
+      write("mostrar(42)");
+      act(() => {
+        vi.advanceTimersByTime(499);
+      });
+      expect(storage.raw()?.includes("mostrar(42)") ?? false).toBe(false);
+      act(() => {
+        vi.advanceTimersByTime(1);
+      });
+      expect(JSON.parse(storage.raw() ?? "{}")).toMatchObject({ f: [["main.vx", "mostrar(42)"]] });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("saves again when the page is hidden", () => {
+    const storage = memory();
+    render(<App workerFactory={loopbackFactory()} initialHash="" storage={storage} />);
+    write("mostrar(9)");
+    fireEvent(window, new Event("pagehide"));
+    expect(storage.raw()?.includes("mostrar(9)")).toBe(true);
+  });
+
+  it("does not save, or complain, when storage is blocked", () => {
+    render(<App workerFactory={loopbackFactory()} initialHash="" storage={null} />);
+    write("mostrar(1)");
+    fireEvent(window, new Event("pagehide"));
+    expect(screen.queryByText(/não foi possível guardar/i)).toBeNull();
+  });
+
+  it("warns once when the browser refuses to save", () => {
+    const full = {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error("quota");
+      },
+    } as unknown as Storage;
+    render(<App workerFactory={loopbackFactory()} initialHash="" storage={full} />);
+    write("mostrar(1)");
+    fireEvent(window, new Event("pagehide"));
+    expect(screen.getAllByText(/não foi possível guardar/i)).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Fechar aviso" }));
+    write("mostrar(2)");
+    fireEvent(window, new Event("pagehide"));
+    expect(screen.queryByText(/não foi possível guardar/i)).toBeNull();
+  });
+
+  it("downloads the active file", () => {
+    const clicked: string[] = [];
+    Object.defineProperty(URL, "createObjectURL", { configurable: true, value: () => "blob:x" });
+    Object.defineProperty(URL, "revokeObjectURL", { configurable: true, value: () => undefined });
+    const spy = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      clicked.push(this.download);
+    });
+    try {
+      render(<App workerFactory={loopbackFactory()} initialHash="" storage={null} />);
+      fireEvent.click(screen.getByRole("button", { name: "Descarregar" }));
+      expect(clicked).toEqual(["main.vx"]);
+    } finally {
+      spy.mockRestore();
+      Reflect.deleteProperty(URL, "createObjectURL");
+      Reflect.deleteProperty(URL, "revokeObjectURL");
+    }
+  });
+
+  it("opens .vx files: adds new ones, replaces equal names and reports the rest", async () => {
+    render(<App workerFactory={loopbackFactory()} initialHash="" storage={null} />);
+    choose(
+      new File(["export const x = 1"], "util.vx"),
+      new File(["mostrar(5)"], "main.vx"),
+      new File(["x"], "notas.txt"),
+    );
+    await waitFor(() => {
+      expect(screen.getByText(/Abertos: util\.vx\./)).toBeTruthy();
+    });
+    expect(screen.getByText(/Substituídos: main\.vx\./)).toBeTruthy();
+    expect(screen.getByText(/notas\.txt: o nome tem de acabar em \.vx/)).toBeTruthy();
+    // `main.vx` was the last file accepted, so it is the active one and shows the new text.
+    expect(area().value).toBe("mostrar(5)");
+    expect(screen.getByRole("tab", { name: /util\.vx/ })).toBeTruthy();
+  });
+
+  it("refuses a file that is too big without reading it", async () => {
+    render(<App workerFactory={loopbackFactory()} initialHash="" storage={null} />);
+    const big = new File(["x"], "enorme.vx");
+    Object.defineProperty(big, "size", { value: 400_001 });
+    choose(big);
+    await waitFor(() => {
+      expect(screen.getByText(/enorme\.vx: é grande de mais/)).toBeTruthy();
+    });
+    expect(area().value).toBe(EXAMPLES[0]?.files[0]?.text);
   });
 });

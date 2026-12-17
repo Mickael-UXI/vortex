@@ -46,14 +46,18 @@ export function fromBase64Url(encoded: string): string {
   return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
 
-/** Builds the fragment (without `#`) that reopens `project`. */
-export function encodeShare(project: Project): EncodeResult {
-  const payload = {
+/** The JSON-able form of a project, shared by share links and the saved project (D-78). */
+export function projectToPayload(project: Project): { l: string; a: number; f: string[][] } {
+  return {
     l: project.lang,
     a: project.active,
     f: project.files.map((file) => [file.name, file.text]),
   };
-  const hash = PREFIX + toBase64Url(JSON.stringify(payload));
+}
+
+/** Builds the fragment (without `#`) that reopens `project`. */
+export function encodeShare(project: Project): EncodeResult {
+  const hash = PREFIX + toBase64Url(JSON.stringify(projectToPayload(project)));
   const length = hash.length - PREFIX.length;
   return length > MAX_SHARE_CREATE_CHARS
     ? { ok: false, reason: "too_large", length }
@@ -67,6 +71,23 @@ function isPair(value: unknown): value is [string, string] {
     typeof value[0] === "string" &&
     typeof value[1] === "string"
   );
+}
+
+/** Rebuilds a project from parsed JSON, or `undefined` when it is not a valid project. */
+export function projectFromPayload(data: unknown): Project | undefined {
+  if (typeof data !== "object" || data === null) {
+    return undefined;
+  }
+  const { l, a, f } = data as Record<string, unknown>;
+  if (!isLang(l) || typeof a !== "number" || !Array.isArray(f) || !f.every(isPair)) {
+    return undefined;
+  }
+  const project: Project = {
+    lang: l,
+    active: a,
+    files: f.map(([name, text]) => ({ name, text })),
+  };
+  return isValidProject(project) ? project : undefined;
 }
 
 /** Reads a `location.hash` (with or without the leading `#`). */
@@ -83,22 +104,8 @@ export function decodeShare(hash: string): DecodeResult {
     return { kind: "invalid", reason: "too_large" };
   }
   try {
-    const data: unknown = JSON.parse(fromBase64Url(encoded));
-    if (typeof data !== "object" || data === null) {
-      return { kind: "invalid", reason: "corrupt" };
-    }
-    const { l, a, f } = data as Record<string, unknown>;
-    if (!isLang(l) || typeof a !== "number" || !Array.isArray(f) || !f.every(isPair)) {
-      return { kind: "invalid", reason: "corrupt" };
-    }
-    const project: Project = {
-      lang: l,
-      active: a,
-      files: f.map(([name, text]) => ({ name, text })),
-    };
-    return isValidProject(project)
-      ? { kind: "ok", project }
-      : { kind: "invalid", reason: "corrupt" };
+    const project = projectFromPayload(JSON.parse(fromBase64Url(encoded)));
+    return project === undefined ? { kind: "invalid", reason: "corrupt" } : { kind: "ok", project };
   } catch {
     return { kind: "invalid", reason: "corrupt" };
   }

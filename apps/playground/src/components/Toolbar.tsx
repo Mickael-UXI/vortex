@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { Monitor, Moon, Play, Share2, Square, Sun } from "lucide-react";
+import { useRef, type ChangeEvent, type ReactNode } from "react";
+import { Download, FolderOpen, Monitor, Moon, Play, Share2, Square, Sun } from "lucide-react";
 import type { Lang } from "@vortex-lang/core";
 import type { Example } from "../lib/examples.js";
 import { UI } from "../lib/strings.js";
@@ -15,6 +15,9 @@ interface ToolbarProps {
   readonly lang: Lang;
   readonly onLang: (lang: Lang) => void;
   readonly onShare: () => void;
+  readonly activeFileName: string;
+  readonly onDownload: () => void;
+  readonly onOpenFiles: (files: readonly File[]) => void;
   readonly theme: ThemePreference;
   readonly onTheme: () => void;
 }
@@ -30,6 +33,15 @@ const THEME_ICON: Record<ThemePreference, ReactNode> = {
 };
 
 export function Toolbar(props: ToolbarProps): ReactNode {
+  const picker = useRef<HTMLInputElement>(null);
+  const onPick = (event: ChangeEvent<HTMLInputElement>): void => {
+    const chosen = event.target.files === null ? [] : [...event.target.files];
+    // Clearing the value lets the user pick the same file again.
+    event.target.value = "";
+    if (chosen.length > 0) {
+      props.onOpenFiles(chosen);
+    }
+  };
   return (
     <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto">
       {props.running ? (
@@ -81,6 +93,35 @@ export function Toolbar(props: ToolbarProps): ReactNode {
         <option value="pt">{UI.languageOption.pt}</option>
         <option value="en">{UI.languageOption.en}</option>
       </select>
+      <button
+        type="button"
+        onClick={() => {
+          picker.current?.click();
+        }}
+        title={UI.openTitle}
+        className={BUTTON}
+      >
+        <FolderOpen aria-hidden="true" size={16} />
+        <span className="max-sm:sr-only">{UI.open}</span>
+      </button>
+      <input
+        ref={picker}
+        type="file"
+        accept=".vx,text/plain"
+        multiple
+        hidden
+        aria-label={UI.openLabel}
+        onChange={onPick}
+      />
+      <button
+        type="button"
+        onClick={props.onDownload}
+        title={UI.downloadTitle(props.activeFileName)}
+        className={BUTTON}
+      >
+        <Download aria-hidden="true" size={16} />
+        <span className="max-sm:sr-only">{UI.download}</span>
+      </button>
       <button type="button" onClick={props.onShare} title={UI.shareTitle} className={BUTTON}>
         <Share2 aria-hidden="true" size={16} />
         <span className="max-sm:sr-only">{UI.share}</span>
