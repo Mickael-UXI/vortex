@@ -1,0 +1,10 @@
+// Textos e o módulo "texto"
+importar { maiusculas, dividir, juntar, aparar } de "texto"
+
+constante frase = "  linguagem simples em português  "
+constante limpa = aparar(frase)
+constante palavras = dividir(limpa, " ")
+
+mostrar(maiusculas(limpa))
+mostrar(tamanho(palavras), "palavras")
+mostrar(juntar(palavras, "-"))

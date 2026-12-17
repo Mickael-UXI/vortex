@@ -181,7 +181,7 @@ export function createSandbox(spawn: WorkerFactory): Sandbox {
             );
           });
         });
-        const timer: unknown = setTimeout(() => {
+        const timer = setTimeout(() => {
           finish(() => {
             resolve({ status: "timeout", timeoutMs, output: output() });
           });

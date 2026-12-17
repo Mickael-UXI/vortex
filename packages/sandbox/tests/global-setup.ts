@@ -27,7 +27,7 @@ export default async function setup(): Promise<void> {
       minify: false,
       sourcemap: false,
       target: "node22",
-      rollupOptions: { output: { format: "es", entryFileNames: "node-worker.mjs" } },
+      rolldownOptions: { output: { format: "es", entryFileNames: "node-worker.mjs" } },
     },
   });
 }

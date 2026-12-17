@@ -3,14 +3,14 @@
 Uma linguagem de programação simples, com **sintaxe em português** e **aliases em inglês**.
 Interpretador _tree-walking_ escrito à mão em TypeScript, sem bibliotecas de parsing.
 
-> **Estado do projeto: Fases 0 a 9 concluídas (inclui sandbox e CLI).** Já existem
+> **Estado do projeto: Fases 0 a 10 concluídas (inclui sandbox, CLI e playground).** Já existem
 > `tokenize()`, `parse()`, `check()`, `checkModules()` e `run()`: variáveis, constantes, operadores, condições, ciclos,
 > listas, mapas, **funções** (_closures_, recursão, parâmetros por omissão, **funções anónimas**,
 > _stack trace_), erros com excerto e cursor, e os módulos `matematica`, `texto`, `lista` e `tempo`
 > (com aliases em inglês), e **módulos de utilizador** (`importar`/`exportar` de ficheiros `.vx`
 > através de um `ModuleResolver` injetado) e um **sandbox** (`@vortex-lang/sandbox`) que corre
-> programas num _Worker_ com _timeout_, cancelamento e saída em _streaming_, e uma **CLI** (`vortex run`, `check`, `repl`). **Ainda não há**
-> playground (Fase 10; ver [`docs/engineering.md`](docs/engineering.md)).
+> programas num _Worker_ com _timeout_, cancelamento e saída em _streaming_, uma **CLI** (`vortex run`, `check`, `repl`) e um **playground** React (`apps/playground`).
+> **Continua planeado:** o lançamento v0.1.0 (Fase 11; ver [`docs/engineering.md`](docs/engineering.md)).
 
 ## Programa-alvo
 
@@ -166,7 +166,8 @@ if (!result.ok) {
 packages/core    lexer, parser, resolver, interpretador, stdlib (sem dependências de runtime)
 packages/sandbox execução isolada em Worker: timeout, cancelamento, streaming (Node e browser)
 packages/cli     comando `vortex`: run, check e repl (sem dependências além do core)
-apps/playground (planeado, Fase 10)
+apps/playground  playground React: editor, execução em Worker, erros clicáveis, Tokens/AST, partilha por URL
+examples/       programas de exemplo com saída esperada (testados)
 docs/           especificação e protocolo de engenharia
 ```
 
@@ -177,6 +178,7 @@ Requer Node.js >= 22.12.
 ```bash
 npm ci
 npm run validate   # format, lint, typecheck, testes com cobertura e build
+npm run dev -w @vortex-lang/playground   # playground em modo de desenvolvimento
 npm run bench      # fibonacci(25) recursivo (ver docs/engineering.md §10)
 ```
 

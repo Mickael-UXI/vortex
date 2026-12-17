@@ -1,0 +1,11 @@
+// Listas e o módulo "lista"
+importar "lista" como l
+
+constante notas = [14, 9, 17, 11, 6]
+constante aprovadas = l.filtrar(notas, função(n) { retornar n >= 10 })
+constante dobro = l.mapear(aprovadas, função(n) { retornar n * 2 })
+
+mostrar("Notas:", notas)
+mostrar("Aprovadas:", l.ordenar(aprovadas))
+mostrar("Dobro:", dobro)
+mostrar("Soma:", l.reduzir(notas, função(soma, n) { retornar soma + n }, 0))

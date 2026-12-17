@@ -1,6 +1,7 @@
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import prettier from "eslint-config-prettier";
+import reactHooks from "eslint-plugin-react-hooks";
 
 /** Globals that must never be referenced from `packages/core/src` (host-agnostic code). */
 const hostGlobals = [
@@ -107,6 +108,12 @@ export default tseslint.config(
     },
   },
   {
+    // The playground is browser code: the rules of hooks apply, `console` is not forbidden by a
+    // host-agnostic rule, but nothing may use `eval`/`new Function` (already global above).
+    files: ["apps/playground/**/*.ts", "apps/playground/**/*.tsx"],
+    extends: [reactHooks.configs.flat.recommended],
+  },
+  {
     files: ["**/*.js", "**/*.mjs", "**/*.cjs"],
     extends: [tseslint.configs.disableTypeChecked],
     languageOptions: { globals: { URL: "readonly" } },
@@ -114,6 +121,13 @@ export default tseslint.config(
   {
     files: ["scripts/**/*.mjs"],
     languageOptions: { globals: { process: "readonly" } },
+  },
+  {
+    // The browser smoke test runs in Node, and its `page.evaluate` callbacks run in the page.
+    files: ["apps/playground/e2e/**/*.mjs"],
+    languageOptions: {
+      globals: { process: "readonly", document: "readonly", window: "readonly", fetch: "readonly" },
+    },
   },
   prettier,
 );

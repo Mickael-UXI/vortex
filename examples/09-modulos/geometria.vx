@@ -1,0 +1,10 @@
+// Módulo auxiliar: formas geométricas
+exportar constante PI_APROX = 3.14
+
+exportar função area(largura, altura) {
+  retornar largura * altura
+}
+
+exportar função perimetro(largura, altura) {
+  retornar 2 * (largura + altura)
+}

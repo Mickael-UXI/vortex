@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Playground da Vortex: uma linguagem simples com sintaxe em português. Escreve, executa e partilha programas no browser."
+    />
+    <title>Vortex Playground</title>
+    <script>
+      // Sets the theme before the first paint (no flash). Keep in sync with src/lib/theme.ts.
+      try {
+        var stored = localStorage.getItem("vortex-theme");
+        var dark =
+          stored === "dark" ||
+          ((stored === null || stored === "system") &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (error) {
+        /* storage unavailable: the application applies the theme later */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
