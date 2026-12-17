@@ -101,7 +101,7 @@ em `spec.md` §11 antes de serem usadas noutras fases.
 |    8 | Sandbox                       | Limites, _Worker_, cancelamento, programas hostis (loop infinito, recursão infinita, texto gigante)                   | concluída |
 |    9 | CLI                           | `run`, `repl`, `check`, códigos de saída corretos, binário via `bin`                                                  | concluída |
 |   10 | Playground React              | Editor, realce, consola, erros clicáveis, painéis de Tokens/AST, exemplos, partilha por URL, responsivo e acessível   | concluída |
-|   11 | Lançamento                    | `examples/`, README completo, CONTRIBUTING, Pages, npm (opcional), tag v0.1.0                                         | planeada  |
+|   11 | Lançamento                    | `examples/`, README completo, CONTRIBUTING, Pages, npm (opcional), tag v0.1.0                                         | concluída |
 
 ## 9. Comandos
 

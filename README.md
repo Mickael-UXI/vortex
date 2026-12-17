@@ -3,14 +3,14 @@
 Uma linguagem de programação simples, com **sintaxe em português** e **aliases em inglês**.
 Interpretador _tree-walking_ escrito à mão em TypeScript, sem bibliotecas de parsing.
 
-> **Estado do projeto: Fases 0 a 10 concluídas (inclui sandbox, CLI e playground).** Já existem
-> `tokenize()`, `parse()`, `check()`, `checkModules()` e `run()`: variáveis, constantes, operadores, condições, ciclos,
-> listas, mapas, **funções** (_closures_, recursão, parâmetros por omissão, **funções anónimas**,
-> _stack trace_), erros com excerto e cursor, e os módulos `matematica`, `texto`, `lista` e `tempo`
-> (com aliases em inglês), e **módulos de utilizador** (`importar`/`exportar` de ficheiros `.vx`
-> através de um `ModuleResolver` injetado) e um **sandbox** (`@vortex-lang/sandbox`) que corre
-> programas num _Worker_ com _timeout_, cancelamento e saída em _streaming_, uma **CLI** (`vortex run`, `check`, `repl`) e um **playground** React (`apps/playground`).
-> **Continua planeado:** o lançamento v0.1.0 (Fase 11; ver [`docs/engineering.md`](docs/engineering.md)).
+> **Estado: v0.1.0.** Já existem `tokenize()`, `parse()`, `check()`, `checkModules()` e `run()`:
+> variáveis, constantes, operadores, condições, ciclos, listas, mapas, **funções** (_closures_,
+> recursão, parâmetros por omissão, funções anónimas, _stack trace_), erros com excerto e cursor,
+> os módulos `matematica`, `texto`, `lista` e `tempo` (com aliases em inglês), **módulos de utilizador**
+> (`importar`/`exportar` através de um `ModuleResolver` injetado), um **sandbox**
+> (`@vortex-lang/sandbox`) com _timeout_, cancelamento e saída em _streaming_, uma **CLI**
+> (`vortex run`, `check`, `repl`) e um **playground** React (`apps/playground`). A v0.1.0 não é
+> publicada no npm (D-72). Ver [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Programa-alvo
 
@@ -44,7 +44,25 @@ enquanto contador < 3 {
 
 O mesmo programa funciona com palavras-chave em inglês (`import`, `from`, `const`, `let`, `fn`, `for`,
 `in`, `if`, `return`, `while`, `continue`, `print`), e os dois idiomas podem ser misturados no mesmo
-ficheiro.
+ficheiro:
+
+```vortex
+const name = "World"
+let counter = 0
+
+fn greet(who, times = 1) {
+  for i in range(0, times) {
+    print("Hello, {who}!")
+  }
+}
+
+greet(name, 2)
+while counter < 3 {
+  counter = counter + 1
+  if counter == 2 { continue }
+  print("round", counter)
+}
+```
 
 ## Biblioteca padrão e funções anónimas
 
@@ -66,11 +84,13 @@ mostrar(l.reduzir(aprovadas, função(soma, n) { retornar soma + n }, 0)) // 42
 
 ## Módulos de utilizador
 
-```
+```vortex
 // geometria.vx
 exportar constante PI_APROX = 3.14
 exportar função area_retangulo(a, b) { retornar a * b }
+```
 
+```vortex
 // main.vx
 importar "./geometria" como g
 importar { area_retangulo } de "./geometria"
@@ -108,8 +128,8 @@ node packages/cli/dist/bin.js check exemplo.vx outro.vx
 node packages/cli/dist/bin.js repl
 ```
 
-O campo `bin` do pacote `@vortex-lang/cli` declara o comando `vortex` (a instalação global chega com a
-publicação, Fase 11). `run` executa, `check` verifica sem executar (segue as importações de ficheiros) e `repl` abre uma
+O campo `bin` do pacote `@vortex-lang/cli` declara o comando `vortex` (a v0.1.0 não é publicada no npm: ver
+[`CONTRIBUTING.md`](CONTRIBUTING.md) e D-72). `run` executa, `check` verifica sem executar (segue as importações de ficheiros) e `repl` abre uma
 sessão interativa; `--lang en` muda a língua das mensagens. Códigos de saída: `0` sucesso, `1` erro no
 programa, `2` uso incorreto ou ficheiro ilegível. O REPL mantém o estado entre linhas e continua em
 instruções incompletas (ver `docs/spec.md` §9.3).
@@ -141,11 +161,18 @@ limite de cada coleção e o _timeout_: não há como limitar a memória total d
 ## Erros com excerto e cursor
 
 Todos os erros têm linha, coluna e tamanho; `formatError` desenha-os com o excerto do código, em
-português (por omissão) ou inglês:
+português (por omissão) ou inglês. Este programa (`exemplo.vx`) falha:
 
+```vortex erro
+variável contador = 1
+mostrar(contadro)
 ```
-Erro semântico em exemplo.vx:3:9
-  3 | mostrar(contadro)
+
+e o diagnóstico é:
+
+```text
+Erro semântico em exemplo.vx:2:9
+  2 | mostrar(contadro)
               ^^^^^^^^
 'contadro' não foi declarado.
 Dica: Querias dizer 'contador'?
@@ -186,6 +213,7 @@ npm run bench      # fibonacci(25) recursivo (ver docs/engineering.md §10)
 
 - [`docs/spec.md`](docs/spec.md): especificação da linguagem (gramática EBNF, semântica, erros, decisões).
 - [`docs/engineering.md`](docs/engineering.md): protocolo de engenharia, fases e critérios de aceitação.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) e [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Licença
 

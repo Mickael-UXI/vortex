@@ -96,6 +96,6 @@ describe("run()", () => {
   });
 
   it("exports the package version", () => {
-    expect(VERSION).toBe("0.0.0");
+    expect(VERSION).toMatch(/^\d+\.\d+\.\d+$/);
   });
 });
