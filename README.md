@@ -12,6 +12,10 @@ Interpretador _tree-walking_ escrito à mão em TypeScript, sem bibliotecas de p
 > (`vortex run`, `check`, `repl`) e um **playground** React (`apps/playground`). A v0.1.0 não é
 > publicada no npm (D-72). Ver [`CHANGELOG.md`](CHANGELOG.md).
 
+**Experimenta já no browser: [mickael-uxi.github.io/vortex](https://mickael-uxi.github.io/vortex/)**
+(editor, execução com cancelamento, erros clicáveis, Tokens e AST, e ligações de partilha; não precisas
+de instalar nada).
+
 ## Programa-alvo
 
 ```vortex
