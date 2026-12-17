@@ -1,11 +1,14 @@
 {
   "name": "@vortex-lang/sandbox",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Runs Vortex programs in an isolated Worker with timeout, cancellation and streaming output. Works in Node and in browsers.",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/web-worker.js",
+    "./dist/node-worker.js"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

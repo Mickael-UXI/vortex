@@ -100,8 +100,8 @@ em `spec.md` §11 antes de serem usadas noutras fases.
 |    7 | Módulos de utilizador         | `importar`/`exportar`, `ModuleResolver`, cache, ciclos                                                                | concluída |
 |    8 | Sandbox                       | Limites, _Worker_, cancelamento, programas hostis (loop infinito, recursão infinita, texto gigante)                   | concluída |
 |    9 | CLI                           | `run`, `repl`, `check`, códigos de saída corretos, binário via `bin`                                                  | concluída |
-|   10 | Playground React              | Editor, realce, consola, erros clicáveis, painéis de Tokens/AST, exemplos, partilha por URL, responsivo e acessível   | planeada  |
-|   11 | Lançamento                    | `examples/`, README completo, CONTRIBUTING, Pages, npm (opcional), tag v0.1.0                                         | planeada  |
+|   10 | Playground React              | Editor, realce, consola, erros clicáveis, painéis de Tokens/AST, exemplos, partilha por URL, responsivo e acessível   | concluída |
+|   11 | Lançamento                    | `examples/`, README completo, CONTRIBUTING, Pages, npm (opcional), tag v0.1.0                                         | concluída |
 
 ## 9. Comandos
 
@@ -113,6 +113,7 @@ npm run typecheck      # tsc --noEmit em todos os workspaces
 npm run test:coverage  # Vitest + cobertura v8 com limiares de 90 %
 npm run build          # compila packages/core para dist/
 npm run validate       # todos os anteriores, por ordem
+npm run e2e -w @vortex-lang/playground   # smoke test no Chromium (não faz parte do validate; precisa de Playwright)
 npm run bench          # compila o core e corre scripts/bench.mjs: fibonacci(25) recursivo
 ```
 
@@ -200,3 +201,13 @@ máquina, antes e depois da alteração.
   nome) foi verificado à parte: arranque ≈ 120 ms, ≈ 3591 frames de pilha, `timeout` correto.
 - **Cobertura:** `packages/sandbox/src` entra na medição (exceto `node-worker.ts` e
   `web-worker.ts`, que só correm dentro de um _Worker_ e que os testes de integração exercitam).
+- **Playground (Fase 10).** Resolve `core` e `sandbox` pelas fontes (`sourceAliases` em
+  `apps/playground/vite.config.ts`, `paths` no `tsconfig.json` e alias no `vitest.config.ts` da raiz:
+  os três têm de ficar em sincronia). O _smoke test_ de browser (`apps/playground/e2e/smoke.mjs`)
+  usa Playwright e **não** corre no `validate`, que continua sem browser; os testes de unidade e de
+  componentes (jsdom) correm no `validate`.
+- **`sideEffects` do sandbox.** Com `"sideEffects": false` o _bundler_ descartava o `import` só por
+  efeito de `web-worker` e o _Worker_ saía vazio (0 kB). O _worker_ chama agora `serveWebWorker(self)`
+  explicitamente e o `package.json` lista os dois ficheiros de _worker_ em `sideEffects`.
+- **`vite` ^8.4.4.** O `npm audit` apontava vulnerabilidades (incluindo execução remota no servidor de
+  desenvolvimento do Vite 8.3.x); `npm audit fix` subiu o Vite e o `package-lock.json` foi regenerado.

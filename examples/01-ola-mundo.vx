@@ -1,0 +1,4 @@
+// Olá, mundo
+constante nome = "Vortex"
+mostrar("Olá, mundo!")
+mostrar("Bem-vindo ao {nome}.")

@@ -1,0 +1,20 @@
+// Ciclos e condições
+variável contador = 0
+enquanto verdadeiro {
+  contador = contador + 1
+  se contador == 2 { continuar }
+  se contador > 5 { parar }
+  mostrar("contador =", contador)
+}
+
+para n em intervalo(1, 11) {
+  se n % 15 == 0 {
+    mostrar("FizzBuzz")
+  } senão se n % 3 == 0 {
+    mostrar("Fizz")
+  } senão se n % 5 == 0 {
+    mostrar("Buzz")
+  } senão {
+    mostrar(n)
+  }
+}

@@ -276,4 +276,4 @@ export const LANGUAGE_NAME = "Vortex";
 export const FILE_EXTENSION = ".vx";
 
 /** Version of the core package. Kept in sync with `package.json` by a test. */
-export const VERSION = "0.0.0";
+export const VERSION = "0.1.0";

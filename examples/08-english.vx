@@ -1,0 +1,16 @@
+// The same language with English keywords
+const name = "World"
+let counter = 0
+
+fn greet(who, times = 1) {
+  for i in range(0, times) {
+    print("Hello, {who}!")
+  }
+}
+
+greet(name, 2)
+while counter < 3 {
+  counter = counter + 1
+  if counter == 2 { continue }
+  print("round", counter)
+}

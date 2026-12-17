@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* Dark mode is a class on <html> (set before first paint by index.html and by useTheme). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colour tokens. Every text colour must keep a 4.5:1 contrast against --bg and --surface in both
+   themes; tests/palette.test.ts reads this file and checks it. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f3f4f7;
+  --surface-strong: #e4e7ee;
+  --fg: #14161a;
+  --muted: #475063;
+  --line: #b9c0cd;
+  --accent: #4338ca;
+  --accent-fg: #ffffff;
+  --danger: #b42318;
+  --ok: #0b6b3a;
+  --tok-keyword: #6d28d9;
+  --tok-literal: #1d4ed8;
+  --tok-number: #9a3f00;
+  --tok-string: #0b6b61;
+  --tok-operator: #a3174f;
+  --tok-punct: #475063;
+  --tok-function: #7a3a00;
+  --tok-comment: #5b6475;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-strong: #232834;
+  --fg: #e8eaf0;
+  --muted: #a6adbd;
+  --line: #3a4152;
+  --accent: #a5b4fc;
+  --accent-fg: #0f1115;
+  --danger: #fda29b;
+  --ok: #6ce9a6;
+  --tok-keyword: #c4b5fd;
+  --tok-literal: #93c5fd;
+  --tok-number: #fdba74;
+  --tok-string: #5eead4;
+  --tok-operator: #f9a8d4;
+  --tok-punct: #a6adbd;
+  --tok-function: #fcd34d;
+  --tok-comment: #98a1b3;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-tok-keyword: var(--tok-keyword);
+  --color-tok-literal: var(--tok-literal);
+  --color-tok-number: var(--tok-number);
+  --color-tok-string: var(--tok-string);
+  --color-tok-operator: var(--tok-operator);
+  --color-tok-punct: var(--tok-punct);
+  --color-tok-function: var(--tok-function);
+  --color-tok-comment: var(--tok-comment);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* A visible focus ring on every interactive element, for keyboard users. */
+:where(button, select, input, textarea, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,9 @@
+// Funções e recursão
+função fatorial(n) {
+  se n <= 1 { retornar 1 }
+  retornar n * fatorial(n - 1)
+}
+
+para i em intervalo(1, 8) {
+  mostrar("{i}! = {fatorial(i)}")
+}

@@ -4,10 +4,19 @@ export default defineConfig({
   test: {
     // Tests of other packages exercise the TypeScript sources of the core, not its `dist/`.
     // (a path starting with "/" is resolved from the project root by Vite)
-    alias: { "@vortex-lang/core": "/packages/core/src/index.ts" },
+    // (keep in sync with `sourceAliases` in apps/playground/vite.config.ts)
+    alias: [
+      { find: /^@vortex-lang\/core$/, replacement: "/packages/core/src/index.ts" },
+      { find: /^@vortex-lang\/sandbox$/, replacement: "/packages/sandbox/src/index.ts" },
+      { find: /^@vortex-lang\/sandbox\/web$/, replacement: "/packages/sandbox/src/web.ts" },
+      {
+        find: /^@vortex-lang\/sandbox\/web-worker$/,
+        replacement: "/packages/sandbox/src/web-worker.ts",
+      },
+    ],
     // Builds the Node sandbox Worker bundle that the integration tests start (see the file).
     globalSetup: ["packages/sandbox/tests/global-setup.ts"],
-    include: ["packages/*/tests/**/*.test.ts", "apps/*/tests/**/*.test.ts"],
+    include: ["packages/*/tests/**/*.test.ts", "apps/*/tests/**/*.test.{ts,tsx}"],
     environment: "node",
     // Several tests run the interpreter until a limit trips (millions of steps); under v8 coverage
     // on a busy machine they take several seconds. The default 5 s was too close (Phase 8).
@@ -18,6 +27,9 @@ export default defineConfig({
         "packages/core/src/**/*.ts",
         "packages/sandbox/src/**/*.ts",
         "packages/cli/src/**/*.ts",
+        // The playground's logic (positions, highlighting, share links, run state, ...).
+        // Components are exercised by the jsdom tests and the browser smoke test (D-63).
+        "apps/playground/src/lib/**/*.ts",
       ],
       // Entry points that only run inside a Worker thread/scope (covered by the integration tests,
       // which v8 cannot see from the main thread) and pure type declarations.

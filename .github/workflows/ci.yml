@@ -8,28 +8,25 @@ on:
 permissions:
   contents: read
 
+# A new push to the same branch or pull request cancels the previous run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
-    name: Validate (Node ${{ matrix.node }})
+    name: Validate (Node 22)
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [22, 24]
+    timeout-minutes: 20
+    env:
+      # `CI=1` makes a missing snapshot fail instead of being written (see docs/engineering.md §11).
+      CI: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 22
           cache: npm
       - run: npm ci
-      - name: Format
-        run: npm run format:check
-      - name: Lint
-        run: npm run lint
-      - name: Typecheck
-        run: npm run typecheck
-      - name: Test with coverage
-        run: npm run test:coverage
-      - name: Build
-        run: npm run build
+      # format:check, lint, typecheck, tests with coverage thresholds, and build (incl. the playground).
+      - run: npm run validate

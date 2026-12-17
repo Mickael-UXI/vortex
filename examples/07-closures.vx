@@ -1,0 +1,13 @@
+// Closures: funções que lembram o contexto
+função criarContador() {
+  variável total = 0
+  retornar função() {
+    total = total + 1
+    retornar total
+  }
+}
+
+constante a = criarContador()
+constante b = criarContador()
+mostrar(a(), a(), a())
+mostrar(b())

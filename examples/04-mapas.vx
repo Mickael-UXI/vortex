@@ -1,0 +1,8 @@
+// Mapas (dicionários)
+variável pessoa = {"nome": "Ana", "idade": 30}
+pessoa.cidade = "Porto"
+pessoa["idade"] = pessoa.idade + 1
+
+mostrar(pessoa)
+mostrar("Chaves:", tamanho(pessoa))
+mostrar(pessoa.telefone)

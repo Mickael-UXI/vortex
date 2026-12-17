@@ -1,0 +1,7 @@
+// Módulos de utilizador (vários ficheiros)
+importar { area, perimetro } de "./geometria"
+importar "./geometria" como g
+
+mostrar("Área:", area(3, 4))
+mostrar("Perímetro:", perimetro(3, 4))
+mostrar("PI aproximado:", g.PI_APROX)

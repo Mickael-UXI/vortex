@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "paths": {
+      "@vortex-lang/core": ["../../packages/core/src/index.ts"],
+      "@vortex-lang/sandbox": ["../../packages/sandbox/src/index.ts"],
+      "@vortex-lang/sandbox/web": ["../../packages/sandbox/src/web.ts"],
+      "@vortex-lang/sandbox/web-worker": ["../../packages/sandbox/src/web-worker.ts"]
+    }
+  },
+  "include": ["src", "tests", "vite.config.ts", "node-ambient.d.ts"]
+}
