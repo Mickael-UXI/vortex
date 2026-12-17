@@ -7,6 +7,7 @@ a versão segue [SemVer](https://semver.org/lang/pt-BR/).
 
 - CI também em Windows (D-76).
 - Teste de robustez com 1500 programas gerados (D-77).
+- Playground: o programa fica guardado no browser entre visitas (D-78) e podes descarregar o ficheiro ativo e abrir ficheiros `.vx` (D-79).
 
 ## [0.1.0]
 

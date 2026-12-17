@@ -16,12 +16,17 @@ import { AstPanel, ConsolePanel, ErrorsPanel, TokensPanel } from "./components/P
 import { Splitter } from "./components/Splitter.js";
 import { TabList, TabPanel, panelDomId, tabDomId, type TabItem } from "./components/TabList.js";
 import { Toolbar } from "./components/Toolbar.js";
+import { useAutosave } from "./hooks/useAutosave.js";
 import { useRunner } from "./hooks/useRunner.js";
 import { useTheme } from "./hooks/useTheme.js";
 import { useMediaQuery } from "./hooks/useMediaQuery.js";
 import { cn } from "./lib/cn.js";
+import { MAX_UPLOAD_BYTES } from "./lib/config.js";
+import { saveTextFile } from "./lib/download.js";
 import { EXAMPLES } from "./lib/examples-data.js";
 import { projectFromExample } from "./lib/examples.js";
+import { importFiles } from "./lib/import.js";
+import { readStoredProject, type ProjectStorage } from "./lib/persistence.js";
 import { errorSelection } from "./lib/positions.js";
 import {
   MAIN_FILE,
@@ -59,17 +64,39 @@ export interface AppProps {
   readonly workerFactory?: WorkerFactory;
   /** The URL fragment to open. Default: the page's own. */
   readonly initialHash?: string;
+  /** Where the project is kept between visits (D-78). Default: `localStorage`, when allowed. */
+  readonly storage?: ProjectStorage | null;
 }
 
 const PANEL_PREFIX = "panel";
 
-function openingProject(hash: string): { project: Project; warning: string | undefined } {
+/** The page's `localStorage`, or `undefined` when the browser blocks it. */
+function browserStorage(): ProjectStorage | undefined {
+  try {
+    return window.localStorage;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * What to open: a valid share link wins, then the project saved by the last visit, then the first
+ * example. An invalid link opens an empty program with a warning (it never falls back silently).
+ */
+function openingProject(
+  hash: string,
+  storage: ProjectStorage | undefined,
+): { project: Project; warning: string | undefined } {
   const decoded = decodeShare(hash);
   if (decoded.kind === "ok") {
     return { project: decoded.project, warning: undefined };
   }
   if (decoded.kind === "invalid") {
     return { project: emptyProject(), warning: linkWarning(decoded) };
+  }
+  const saved = readStoredProject(storage);
+  if (saved !== undefined) {
+    return { project: saved, warning: undefined };
   }
   const first = EXAMPLES[0];
   return {
@@ -82,16 +109,31 @@ function fileAt(project: Project): ProjectFile {
   return project.files[project.active] ?? project.files[0] ?? { name: MAIN_FILE, text: "" };
 }
 
-export function App({ workerFactory = browserWorkerFactory, initialHash }: AppProps): ReactNode {
+export function App({
+  workerFactory = browserWorkerFactory,
+  initialHash,
+  storage: storageProp,
+}: AppProps): ReactNode {
   const hash = initialHash ?? window.location.hash;
+  // `useState` keeps the same storage for the whole life of the page.
+  const [storage] = useState<ProjectStorage | undefined>(() =>
+    storageProp === undefined ? browserStorage() : (storageProp ?? undefined),
+  );
   const [project, dispatch] = useReducer(
     projectReducer,
     hash,
-    (value) => openingProject(value).project,
+    (value) => openingProject(value, storage).project,
   );
   const [notice, setNotice] = useState<Notice | null>(() => {
-    const text = openingProject(hash).warning;
+    const text = openingProject(hash, storage).warning;
     return text === undefined ? null : { kind: "warn", text };
+  });
+  useAutosave(project, storage, () => {
+    setNotice({ kind: "warn", text: UI.autosaveFailed });
+  });
+  const latestProject = useRef(project);
+  useEffect(() => {
+    latestProject.current = project;
   });
   const [panel, setPanel] = useState<PanelId>("editor");
   const [split, setSplit] = useState(SPLIT_DEFAULT);
@@ -184,6 +226,40 @@ export function App({ workerFactory = browserWorkerFactory, initialHash }: AppPr
     );
   };
 
+  const download = (): void => {
+    saveTextFile(file.name, file.text);
+  };
+
+  const openFiles = (chosen: readonly File[]): void => {
+    const oversize = chosen.filter((candidate) => candidate.size > MAX_UPLOAD_BYTES);
+    const readable = chosen.filter((candidate) => candidate.size <= MAX_UPLOAD_BYTES);
+    void Promise.all(
+      readable.map(async (candidate) => ({ name: candidate.name, text: await candidate.text() })),
+    ).then(
+      (incoming) => {
+        const result = importFiles(latestProject.current, incoming);
+        if (result.added.length + result.replaced.length > 0) {
+          dispatch({ type: "load", project: result.project });
+        }
+        const problems = [
+          ...oversize.map((candidate) => UI.importRejected(candidate.name, "too_large")),
+          ...result.rejected.map((item) => UI.importRejected(item.name, item.reason)),
+        ];
+        if (problems.length > 0) {
+          setNotice({
+            kind: "warn",
+            text: [...[UI.imported(result.added, result.replaced)], ...problems].join(" ").trim(),
+          });
+        } else {
+          setNotice({ kind: "info", text: UI.imported(result.added, result.replaced) });
+        }
+      },
+      () => {
+        setNotice({ kind: "warn", text: UI.importRejected("", "invalid_name") });
+      },
+    );
+  };
+
   const onEdit = (text: string): boolean => {
     if (!fitsAfterEdit(project, project.active, text)) {
       setNotice({ kind: "warn", text: UI.fileLimit });
@@ -258,6 +334,9 @@ export function App({ workerFactory = browserWorkerFactory, initialHash }: AppPr
             dispatch({ type: "setLang", lang });
           }}
           onShare={share}
+          activeFileName={file.name}
+          onDownload={download}
+          onOpenFiles={openFiles}
           theme={theme.preference}
           onTheme={theme.cycle}
         />

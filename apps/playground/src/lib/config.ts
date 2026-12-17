@@ -23,3 +23,9 @@ export const MAX_VIEW_ROWS = 2000;
 export const INDENT = "  ";
 /** Line height of the editor in CSS pixels (must match the `leading-6` class of the editor). */
 export const EDITOR_LINE_HEIGHT_PX = 24;
+/** `localStorage` key of the automatically saved project (docs/spec.md D-78). */
+export const PROJECT_STORAGE_KEY = "vortex-project";
+/** Quiet time after the last change before the project is saved. */
+export const AUTOSAVE_DELAY_MS = 500;
+/** Largest file (in bytes) the playground reads when the user opens a file (D-79). */
+export const MAX_UPLOAD_BYTES = 400_000;
