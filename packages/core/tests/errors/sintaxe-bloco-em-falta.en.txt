@@ -1,0 +1,5 @@
+Syntax error in sintaxe-bloco-em-falta.vx:2:16
+  2 | se idade >= 18 mostrar("maior")
+                     ^^^^^^^
+Expected '{' to open the block but found 'mostrar'.
+Hint: The body of 'if', 'else', 'while', 'for' and 'function' is always a { ... } block.

@@ -1,0 +1,2 @@
+constante nome = "Ana"
+mostrar("Olá, {}!")

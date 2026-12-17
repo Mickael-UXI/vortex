@@ -1,0 +1,5 @@
+Syntax error in sintaxe-interpolacao-vazia.vx:2:15
+  2 | mostrar("Olá, {}!")
+                    ^^
+Empty interpolation.
+Hint: Write an expression inside { }, or use \{ for a literal brace.

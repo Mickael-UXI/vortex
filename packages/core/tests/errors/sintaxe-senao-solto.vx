@@ -1,0 +1,4 @@
+variável x = 1
+senão {
+  mostrar(x)
+}

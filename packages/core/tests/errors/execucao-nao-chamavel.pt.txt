@@ -1,0 +1,4 @@
+Erro de execução em execucao-nao-chamavel.vx:2:9
+  2 | mostrar(preco(2))
+              ^^^^^^^^
+Só funções podem ser chamadas, mas o valor é número.

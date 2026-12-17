@@ -1,0 +1,4 @@
+Runtime error in execucao-nao-chamavel.vx:2:9
+  2 | mostrar(preco(2))
+              ^^^^^^^^
+Only functions can be called, but the value is number.

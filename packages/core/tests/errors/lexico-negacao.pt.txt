@@ -1,0 +1,5 @@
+Erro léxico em lexico-negacao.vx:2:4
+  2 | se !pronto {
+         ^
+O símbolo '!' sozinho não existe.
+Dica: Usa 'não' para negar e '!=' para diferente.

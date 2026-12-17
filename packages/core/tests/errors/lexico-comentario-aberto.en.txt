@@ -1,0 +1,5 @@
+Lexical error in lexico-comentario-aberto.vx:2:1
+  2 | /* este comentário nunca fecha
+      ^^
+Unterminated block comment.
+Hint: End the comment with */.

@@ -211,3 +211,9 @@ máquina, antes e depois da alteração.
   explicitamente e o `package.json` lista os dois ficheiros de _worker_ em `sideEffects`.
 - **`vite` ^8.4.4.** O `npm audit` apontava vulnerabilidades (incluindo execução remota no servidor de
   desenvolvimento do Vite 8.3.x); `npm audit fix` subiu o Vite e o `package-lock.json` foi regenerado.
+- **Sem cache de módulos do Vitest.** O Vitest 5 guarda em `node_modules/.vitest-cache` o resultado das
+  transformações, e a chave é o ficheiro importador, não os ficheiros que um `import.meta.glob`
+  encontra. Ao acrescentar um exemplo em `examples/`, `examples-list.test.ts` continuava a ver a lista
+  antiga (9 em vez de 17) com `test:coverage` até o cache ser apagado, e por isso `npm run validate`
+  falhava só em máquinas que já o tinham corrido. `fsModuleCache: false` no `vitest.config.ts` evita-o,
+  à custa de arrancar uns segundos mais devagar.

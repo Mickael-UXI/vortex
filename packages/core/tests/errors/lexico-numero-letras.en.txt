@@ -1,0 +1,5 @@
+Lexical error in lexico-numero-letras.vx:1:18
+  1 | variável total = 3abc
+                       ^^^^
+Number followed by letters: '3abc'.
+Hint: Separate the number from the name with a space or an operator.

@@ -1,0 +1,14 @@
+// Listas: o que muda e o que devolve uma lista nova
+importar "lista" como l
+
+constante numeros = [5, 3, 8]
+l.adicionar(numeros, 1)
+mostrar(numeros)
+
+constante ordenados = l.ordenar(numeros)
+mostrar(ordenados)
+mostrar(numeros)
+mostrar(l.inverter(ordenados))
+
+constante removido = l.remover(numeros, 0)
+mostrar(removido, numeros)

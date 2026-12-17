@@ -1,0 +1,5 @@
+Runtime error in execucao-nao-iteravel.vx:1:11
+  1 | para i em 5 {
+                ^
+Cannot iterate over a value of type number.
+Hint: Iterate over a list, a text or a map (or use range(a, b)).

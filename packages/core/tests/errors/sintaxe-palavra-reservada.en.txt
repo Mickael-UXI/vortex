@@ -1,0 +1,5 @@
+Syntax error in sintaxe-palavra-reservada.vx:1:10
+  1 | variável se = 3
+               ^^
+'se' is a reserved word and cannot be used as a name.
+Hint: Choose another name.

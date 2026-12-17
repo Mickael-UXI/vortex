@@ -1,0 +1,4 @@
+variável pronto = falso
+se pronto | verdadeiro {
+  mostrar("sim")
+}

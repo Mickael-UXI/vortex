@@ -1,0 +1,5 @@
+Erro léxico em lexico-e-comercial.vx:3:11
+  3 | mostrar(a & b)
+                ^
+Caractere inesperado '&'.
+Dica: Para o 'e' lógico usa a palavra 'e'.

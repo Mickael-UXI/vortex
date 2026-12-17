@@ -1,0 +1,5 @@
+Semantic error in semantico-declaracao-duplicada.vx:3:10
+  3 | variável total = 2
+               ^^^^^
+'total' is already declared in this scope (line 1).
+Hint: Pick another name or use an assignment to change the value.

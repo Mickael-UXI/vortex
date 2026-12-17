@@ -1,0 +1,5 @@
+variável a = verdadeiro
+variável b = falso
+se a && b {
+  mostrar("ambos")
+}

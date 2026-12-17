@@ -1,0 +1,18 @@
+// Números primos até 30
+importar "lista" como l
+
+função ePrimo(n) {
+  se n < 2 { retornar falso }
+  para d em intervalo(2, n) {
+    se d * d > n { parar }
+    se n % d == 0 { retornar falso }
+  }
+  retornar verdadeiro
+}
+
+constante primos = []
+para n em intervalo(1, 31) {
+  se ePrimo(n) { l.adicionar(primos, n) }
+}
+mostrar("Primos até 30:", primos)
+mostrar("Quantidade:", tamanho(primos))

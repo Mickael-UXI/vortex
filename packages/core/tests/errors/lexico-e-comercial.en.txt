@@ -1,0 +1,5 @@
+Lexical error in lexico-e-comercial.vx:3:11
+  3 | mostrar(a & b)
+                ^
+Unexpected character '&'.
+Hint: For logical and, use the word 'and'.

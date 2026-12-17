@@ -1,0 +1,3 @@
+variável a = verdadeiro
+variável b = falso
+mostrar(a & b)

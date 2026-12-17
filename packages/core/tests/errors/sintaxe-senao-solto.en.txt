@@ -1,0 +1,5 @@
+Syntax error in sintaxe-senao-solto.vx:2:1
+  2 | senão {
+      ^^^^^
+'else' without a matching 'if'.
+Hint: 'else' must come right after the '}' of the 'if' block.

@@ -1,0 +1,5 @@
+Lexical error in lexico-barra-vertical.vx:2:11
+  2 | se pronto | verdadeiro {
+                ^
+Unexpected character '|'.
+Hint: For logical or, use the word 'or'.

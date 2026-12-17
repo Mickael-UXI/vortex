@@ -1,0 +1,5 @@
+Erro de sintaxe em sintaxe-senao-solto.vx:2:1
+  2 | senão {
+      ^^^^^
+'senão' sem um 'se' correspondente.
+Dica: 'senão' tem de vir logo a seguir ao '}' do bloco do 'se'.

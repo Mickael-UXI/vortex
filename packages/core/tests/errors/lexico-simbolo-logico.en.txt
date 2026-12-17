@@ -1,0 +1,5 @@
+Lexical error in lexico-simbolo-logico.vx:3:6
+  3 | se a && b {
+           ^^
+The operator '&&' does not exist.
+Hint: Use the word 'and'.

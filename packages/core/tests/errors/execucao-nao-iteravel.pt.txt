@@ -1,0 +1,5 @@
+Erro de execução em execucao-nao-iteravel.vx:1:11
+  1 | para i em 5 {
+                ^
+Não é possível percorrer um valor do tipo número.
+Dica: Percorre uma lista, um texto ou um mapa (ou usa intervalo(a, b)).

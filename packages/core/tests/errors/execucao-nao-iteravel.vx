@@ -1,0 +1,3 @@
+para i em 5 {
+  mostrar(i)
+}
