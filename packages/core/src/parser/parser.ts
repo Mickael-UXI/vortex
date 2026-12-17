@@ -7,6 +7,7 @@ import {
 } from "../errors/parse-messages.js";
 import { VortexError } from "../errors/vortex-error.js";
 import { DEFAULT_LANG, type Lang } from "../lang.js";
+import { KEYWORD_TABLE } from "../lexer/keywords.js";
 import { tokenize } from "../lexer/lexer.js";
 import type { ExpressionPart, Span, StringToken, Token, TokenType } from "../lexer/tokens.js";
 import type {
@@ -129,6 +130,20 @@ function join(first: Span, last: Span): Span {
 /** Span to underline for a token: a NEWLINE is underlined as one character. */
 function errorSpan(token: Token): Span {
   return token.type === "NEWLINE" ? { ...token.span, end: token.span.start + 1 } : token.span;
+}
+
+/** A name, a keyword or a number written where a quoted map key belongs (D-81). */
+function isBareKey(token: Token): boolean {
+  return (
+    token.type === "IDENTIFIER" ||
+    token.type === "NUMBER" ||
+    Object.hasOwn(KEYWORD_TABLE, token.type)
+  );
+}
+
+/** The text a bare key would have had between quotes. */
+function bareKeyText(token: Token): string {
+  return token.type === "IDENTIFIER" ? token.name : token.lexeme;
 }
 
 class Parser {
@@ -832,10 +847,23 @@ class Parser {
       this.skipNewlines();
       while (!this.check("RIGHT_BRACE") && !this.isAtEnd()) {
         const keyToken = this.peek();
-        if (keyToken.type !== "STRING") {
+        let key: StringLiteral;
+        if (keyToken.type === "STRING") {
+          key = this.stringLiteral(keyToken);
+        } else if (this.tokens[this.pos + 1]?.type === "COLON" && isBareKey(keyToken)) {
+          // `{ nome: 1 }`: a bare name before ':' is almost certainly a forgotten pair of quotes
+          // (D-81). Report it once and read the entry as `"nome": 1`, so the rest of the map is
+          // still checked and no second, bogus error follows.
+          this.report({ code: "invalid_map_key", found: keyToken }, errorSpan(keyToken));
+          this.advance();
+          key = {
+            kind: "StringLiteral",
+            parts: [{ kind: "text", value: bareKeyText(keyToken), span: keyToken.span }],
+            span: keyToken.span,
+          };
+        } else {
           throw this.fail({ code: "invalid_map_key", found: keyToken }, errorSpan(keyToken));
         }
-        const key = this.stringLiteral(keyToken);
         this.expect("COLON");
         const value = this.expression();
         entries.push({ key, value, span: join(key.span, value.span) });

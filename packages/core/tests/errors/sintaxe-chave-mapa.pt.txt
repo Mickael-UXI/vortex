@@ -1,0 +1,11 @@
+Erro de sintaxe em sintaxe-chave-mapa.vx:1:21
+  1 | variável pessoa = { nome: "Ana", idade: 30 }
+                          ^^^^
+As chaves de mapa têm de ser textos entre aspas, mas encontrei 'nome'.
+Dica: Escreve: { "chave": valor }
+
+Erro de sintaxe em sintaxe-chave-mapa.vx:1:34
+  1 | variável pessoa = { nome: "Ana", idade: 30 }
+                                       ^^^^^
+As chaves de mapa têm de ser textos entre aspas, mas encontrei 'idade'.
+Dica: Escreve: { "chave": valor }
