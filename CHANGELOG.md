@@ -3,6 +3,11 @@
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/);
 a versão segue [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Por lançar]
+
+- CI também em Windows (D-76).
+- Teste de robustez com 1500 programas gerados (D-77).
+
 ## [0.1.0]
 
 Primeira versão. A etiqueta `v0.1.0` é criada manualmente (D-73) e os pacotes não são publicados no

@@ -15,9 +15,14 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate (Node 22)
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Windows too: the scripts and the snapshot files must work with PowerShell and CRLF checkouts.
+    name: Validate (${{ matrix.os }}, Node 22)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
     env:
       # `CI=1` makes a missing snapshot fail instead of being written (see docs/engineering.md §11).
       CI: "1"
