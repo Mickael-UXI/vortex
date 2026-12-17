@@ -1,0 +1,11 @@
+Syntax error in sintaxe-chave-mapa.vx:1:21
+  1 | variável pessoa = { nome: "Ana", idade: 30 }
+                          ^^^^
+Map keys must be quoted strings, but found 'nome'.
+Hint: Write: { "key": value }
+
+Syntax error in sintaxe-chave-mapa.vx:1:34
+  1 | variável pessoa = { nome: "Ana", idade: 30 }
+                                       ^^^^^
+Map keys must be quoted strings, but found 'idade'.
+Hint: Write: { "key": value }

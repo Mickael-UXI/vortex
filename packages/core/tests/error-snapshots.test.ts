@@ -21,6 +21,7 @@ const languages: readonly Lang[] = ["pt", "en"];
 const FIRST_CODE: Readonly<Record<string, string>> = {
   "sintaxe-expressao": "expected_expression",
   "sintaxe-varios": "expected_expression",
+  "sintaxe-chave-mapa": "invalid_map_key",
   "sintaxe-bloco-aberto": "expected_token",
   "lexico-texto-aberto": "unterminated_string",
   "lexico-caractere": "unexpected_character",

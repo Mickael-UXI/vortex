@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { VortexError, parse, parseTokens, tokenize } from "../src/index.js";
+import { VortexError, parse, parseTokens, printProgram, tokenize } from "../src/index.js";
 import { errorsOf } from "./helpers.js";
 
 describe("error positions and messages", () => {
@@ -177,6 +177,39 @@ describe("error positions and messages", () => {
     });
     expect(errorsOf('x = { "a": 1 "b": 2 }')[0]).toMatchObject({ code: "expected_token" });
     expect(errorsOf('x = { "a": ')[0]).toMatchObject({ code: "expected_expression" });
+  });
+
+  it("reports a bare map key once and keeps reading the map (D-81)", () => {
+    const only = errorsOf('x = { nome: "Ana" }');
+    expect(only).toHaveLength(1);
+    expect(only[0]).toMatchObject({
+      code: "invalid_map_key",
+      message: "As chaves de mapa têm de ser textos entre aspas, mas encontrei 'nome'.",
+      line: 1,
+      column: 7,
+      length: 4,
+    });
+    expect(errorsOf('x = { a: 1, b: 2, "c": 3, 4: 5 }').map((e) => e.column)).toEqual([7, 13, 27]);
+    // A keyword or a number written as a key is the same mistake.
+    expect(errorsOf("x = { se: 1, senão: 2 }").map((e) => e.code)).toEqual([
+      "invalid_map_key",
+      "invalid_map_key",
+    ]);
+    // The recovery does not hide what comes after the map.
+    expect(errorsOf("x = { a: 1 }\nmostrar(y").map((e) => e.code)).toEqual([
+      "invalid_map_key",
+      "expected_token",
+    ]);
+    // Without a ':' after the name it is not a forgotten pair of quotes: the first error is the
+    // same and the recovery is still the per-statement one (which may add a follow-up error).
+    expect(errorsOf("x = { a }")[0]).toMatchObject({ code: "invalid_map_key", column: 7 });
+  });
+
+  it("recovers a bare key as if it were quoted, so the map keeps its other entries", () => {
+    const parsed = parse('x = { nome: "Ana", "idade": 3 }');
+    expect(parsed.errors).toHaveLength(1);
+    expect(printProgram(parsed.program)).toContain('"nome"');
+    expect(printProgram(parsed.program)).toContain('"idade"');
   });
 
   it("reports a stray senão", () => {
