@@ -1,0 +1,5 @@
+Erro de sintaxe em sintaxe-interpolacao-vazia.vx:2:15
+  2 | mostrar("Olá, {}!")
+                    ^^
+Interpolação vazia.
+Dica: Escreve uma expressão dentro de { }, ou usa \{ para uma chave literal.

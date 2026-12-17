@@ -1,0 +1,5 @@
+Erro de sintaxe em sintaxe-constante-sem-valor.vx:1:11
+  1 | constante limite
+                ^^^^^^
+A constante 'limite' precisa de um valor inicial.
+Dica: Escreve: constante limite = valor

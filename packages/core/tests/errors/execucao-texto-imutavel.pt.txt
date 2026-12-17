@@ -1,0 +1,4 @@
+Erro de execução em execucao-texto-imutavel.vx:2:1
+  2 | palavra[0] = "r"
+      ^^^^^^^^^^
+Os textos são imutáveis: não é possível atribuir a um índice de texto.

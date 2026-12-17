@@ -1,0 +1,5 @@
+Lexical error in lexico-negacao.vx:2:4
+  2 | se !pronto {
+         ^
+The symbol '!' on its own does not exist.
+Hint: Use 'not' to negate and '!=' for not equal.

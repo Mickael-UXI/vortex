@@ -1,0 +1,9 @@
+// Funções como valores
+função duasVezes(f, x) { retornar f(f(x)) }
+função somar3(n) { retornar n + 3 }
+constante dobro = função(n) { retornar n * 2 }
+
+mostrar(duasVezes(somar3, 10))
+mostrar(duasVezes(dobro, 5))
+mostrar(duasVezes(função(t) { retornar t + "!" }, "oi"))
+mostrar(tipo(dobro), dobro, somar3)

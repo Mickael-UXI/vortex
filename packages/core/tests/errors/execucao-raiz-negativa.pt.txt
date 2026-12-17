@@ -1,0 +1,5 @@
+Erro de execução em execucao-raiz-negativa.vx:2:9
+  2 | mostrar(raiz(-4))
+              ^^^^^^^^
+Resultado numérico fora do intervalo.
+Dica: Os números têm de ser finitos (sem infinito nem NaN).

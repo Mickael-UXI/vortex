@@ -229,7 +229,7 @@ export function describeParseProblem(problem: ParseProblem, lang: Lang): Descrip
         ),
         hint: pick(
           lang,
-          `Dê um valor por omissão a '${problem.name}' ou ponha-o antes dos opcionais.`,
+          `Dá um valor por omissão a '${problem.name}' ou põe-no antes dos opcionais.`,
           `Give '${problem.name}' a default value or move it before the optional ones.`,
         ),
       };

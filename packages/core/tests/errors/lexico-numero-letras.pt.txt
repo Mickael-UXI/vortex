@@ -1,0 +1,5 @@
+Erro léxico em lexico-numero-letras.vx:1:18
+  1 | variável total = 3abc
+                       ^^^^
+Número seguido de letras: '3abc'.
+Dica: Separa o número do nome com um espaço ou um operador.

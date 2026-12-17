@@ -1,0 +1,4 @@
+Erro semântico em semantico-parar-fora.vx:2:3
+  2 |   parar
+        ^^^^^
+'parar' só pode ser usado dentro de um ciclo.

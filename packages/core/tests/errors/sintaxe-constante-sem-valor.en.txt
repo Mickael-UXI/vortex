@@ -1,0 +1,5 @@
+Syntax error in sintaxe-constante-sem-valor.vx:1:11
+  1 | constante limite
+                ^^^^^^
+The constant 'limite' needs an initial value.
+Hint: Write: const limite = value

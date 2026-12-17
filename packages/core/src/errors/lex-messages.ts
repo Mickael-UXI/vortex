@@ -46,13 +46,13 @@ function characterHint(char: string, lang: Lang): string | undefined {
     case "&":
       return pick(
         lang,
-        "Para o 'e' lógico use a palavra 'e'.",
+        "Para o 'e' lógico usa a palavra 'e'.",
         "For logical and, use the word 'and'.",
       );
     case "|":
       return pick(
         lang,
-        "Para o 'ou' lógico use a palavra 'ou'.",
+        "Para o 'ou' lógico usa a palavra 'ou'.",
         "For logical or, use the word 'or'.",
       );
     default:

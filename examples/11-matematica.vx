@@ -1,0 +1,7 @@
+// O módulo "matematica"
+importar { raiz, potencia, absoluto, arredondar, piso, teto, minimo, maximo, PI } de "matematica"
+
+mostrar(raiz(144), potencia(2, 10), absoluto(-7.5))
+mostrar(arredondar(2.5), arredondar(-2.5), piso(3.9), teto(3.1))
+mostrar(minimo(4, 2, 9), maximo(4, 2, 9))
+mostrar(arredondar(PI * 100) / 100)

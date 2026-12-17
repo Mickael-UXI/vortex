@@ -1,0 +1,4 @@
+Semantic error in semantico-retornar-fora.vx:2:1
+  2 | retornar x
+      ^^^^^^^^
+'return' can only be used inside a function.

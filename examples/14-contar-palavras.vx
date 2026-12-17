@@ -1,0 +1,14 @@
+// Mapas como contadores
+importar { dividir } de "texto"
+
+constante frase = "o gato viu o rato e o rato viu o gato"
+constante contagem = {}
+para palavra em dividir(frase, " ") {
+  se contagem[palavra] == nulo {
+    contagem[palavra] = 1
+  } senão {
+    contagem[palavra] = contagem[palavra] + 1
+  }
+}
+mostrar(contagem)
+mostrar("Palavras diferentes:", tamanho(contagem))

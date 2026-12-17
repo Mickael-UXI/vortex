@@ -1,0 +1,13 @@
+// Tipos, conversões e valores verdadeiros
+mostrar(tipo(1), tipo("a"), tipo(verdadeiro), tipo(nulo), tipo([]), tipo({}), tipo(mostrar))
+mostrar(numero("42") + 1, numero("  3.5 "), numero("abc"))
+mostrar(texto(10) + "!", texto([1, "a"]))
+
+para valor em [0, "", [], {}, nulo, falso] {
+  se valor {
+    mostrar(tipo(valor), "é verdadeiro")
+  } senão {
+    mostrar(tipo(valor), "é falso")
+  }
+}
+mostrar(nulo ou 5, 0 e "x", não nulo)

@@ -1,0 +1,10 @@
+numero texto booleano nulo lista mapa funcao
+43 3.5 nulo
+10! [1, "a"]
+numero é verdadeiro
+texto é verdadeiro
+lista é verdadeiro
+mapa é verdadeiro
+nulo é falso
+booleano é falso
+5 x verdadeiro

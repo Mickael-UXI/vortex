@@ -1,0 +1,2 @@
+variável palavra = "gato"
+palavra[0] = "r"

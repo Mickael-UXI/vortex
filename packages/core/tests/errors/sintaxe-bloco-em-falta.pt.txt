@@ -1,0 +1,5 @@
+Erro de sintaxe em sintaxe-bloco-em-falta.vx:2:16
+  2 | se idade >= 18 mostrar("maior")
+                     ^^^^^^^
+Esperava '{' para abrir o bloco mas encontrei 'mostrar'.
+Dica: O corpo de 'se', 'senão', 'enquanto', 'para' e 'função' é sempre um bloco { ... }.

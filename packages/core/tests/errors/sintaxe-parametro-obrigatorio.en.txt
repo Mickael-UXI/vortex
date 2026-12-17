@@ -1,0 +1,5 @@
+Syntax error in sintaxe-parametro-obrigatorio.vx:1:31
+  1 | função saudar(nome = "mundo", vezes) {
+                                    ^^^^^
+The required parameter 'vezes' cannot follow a parameter with a default value.
+Hint: Give 'vezes' a default value or move it before the optional ones.

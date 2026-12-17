@@ -1,0 +1,5 @@
+Runtime error in execucao-raiz-negativa.vx:2:9
+  2 | mostrar(raiz(-4))
+              ^^^^^^^^
+Numeric result out of range.
+Hint: Numbers must be finite (no infinity or NaN).

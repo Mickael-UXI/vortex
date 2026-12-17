@@ -1,0 +1,4 @@
+Runtime error in execucao-chave-nao-texto.vx:2:15
+  2 | mostrar(notas[1])
+                    ^
+A map key must be a text, but it is number.

@@ -18,6 +18,10 @@ export default defineConfig({
     globalSetup: ["packages/sandbox/tests/global-setup.ts"],
     include: ["packages/*/tests/**/*.test.ts", "apps/*/tests/**/*.test.{ts,tsx}"],
     environment: "node",
+    // The playground lists `examples/` with `import.meta.glob`. The on-disk module cache is keyed by
+    // the importing file, not by the files the glob matches, so a new example was ignored until the
+    // cache was deleted (docs/engineering.md §11).
+    fsModuleCache: false,
     // Several tests run the interpreter until a limit trips (millions of steps); under v8 coverage
     // on a busy machine they take several seconds. The default 5 s was too close (Phase 8).
     testTimeout: 30_000,

@@ -1,0 +1,5 @@
+Erro de sintaxe em sintaxe-parametro-obrigatorio.vx:1:31
+  1 | função saudar(nome = "mundo", vezes) {
+                                    ^^^^^
+O parâmetro obrigatório 'vezes' não pode vir depois de um parâmetro com valor por omissão.
+Dica: Dá um valor por omissão a 'vezes' ou põe-no antes dos opcionais.

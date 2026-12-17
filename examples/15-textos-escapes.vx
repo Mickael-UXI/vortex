@@ -1,0 +1,7 @@
+// Interpolação e escapes
+constante a = 7
+constante b = 5
+mostrar("{a} + {b} = {a + b}")
+mostrar("Aspas: \"ok\" e chaves: \{a\}")
+mostrar("Linha 1\nLinha 2")
+mostrar("Tamanho:", tamanho("ação"), "letra:", "ação"[1])

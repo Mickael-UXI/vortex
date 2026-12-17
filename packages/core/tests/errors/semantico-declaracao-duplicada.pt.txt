@@ -1,0 +1,5 @@
+Erro semântico em semantico-declaracao-duplicada.vx:3:10
+  3 | variável total = 2
+               ^^^^^
+'total' já foi declarado neste âmbito (linha 1).
+Dica: Escolhe outro nome ou usa uma atribuição para mudar o valor.

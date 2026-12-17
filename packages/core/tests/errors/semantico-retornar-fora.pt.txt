@@ -1,0 +1,4 @@
+Erro semântico em semantico-retornar-fora.vx:2:1
+  2 | retornar x
+      ^^^^^^^^
+'retornar' só pode ser usado dentro de uma função.

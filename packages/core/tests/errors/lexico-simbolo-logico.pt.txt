@@ -1,0 +1,5 @@
+Erro léxico em lexico-simbolo-logico.vx:3:6
+  3 | se a && b {
+           ^^
+O operador '&&' não existe.
+Dica: Usa a palavra 'e'.

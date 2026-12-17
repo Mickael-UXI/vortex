@@ -1,0 +1,2 @@
+variável preco = 5
+mostrar(preco(2))

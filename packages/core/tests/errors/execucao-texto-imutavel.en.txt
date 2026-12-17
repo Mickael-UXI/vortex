@@ -1,0 +1,4 @@
+Runtime error in execucao-texto-imutavel.vx:2:1
+  2 | palavra[0] = "r"
+      ^^^^^^^^^^
+Texts are immutable: cannot assign to a text index.

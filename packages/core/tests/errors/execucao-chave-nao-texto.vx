@@ -1,0 +1,2 @@
+constante notas = {"ana": 15}
+mostrar(notas[1])

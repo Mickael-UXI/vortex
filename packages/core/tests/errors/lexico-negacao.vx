@@ -1,0 +1,4 @@
+variável pronto = falso
+se !pronto {
+  mostrar("ainda não")
+}

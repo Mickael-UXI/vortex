@@ -1,0 +1,5 @@
+Erro léxico em lexico-barra-vertical.vx:2:11
+  2 | se pronto | verdadeiro {
+                ^
+Caractere inesperado '|'.
+Dica: Para o 'ou' lógico usa a palavra 'ou'.

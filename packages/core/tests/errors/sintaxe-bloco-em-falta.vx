@@ -1,0 +1,2 @@
+variável idade = 20
+se idade >= 18 mostrar("maior")

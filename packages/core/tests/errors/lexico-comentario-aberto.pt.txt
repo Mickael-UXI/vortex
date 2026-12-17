@@ -1,0 +1,5 @@
+Erro léxico em lexico-comentario-aberto.vx:2:1
+  2 | /* este comentário nunca fecha
+      ^^
+Comentário de bloco não terminado.
+Dica: Termina o comentário com */.

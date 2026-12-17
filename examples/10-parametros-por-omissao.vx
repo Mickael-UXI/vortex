@@ -1,0 +1,8 @@
+// Parâmetros por omissão
+função saudar(nome, saudacao = "Olá", pontuacao = "!") {
+  retornar "{saudacao}, {nome}{pontuacao}"
+}
+
+mostrar(saudar("Ana"))
+mostrar(saudar("Rui", "Bom dia"))
+mostrar(saudar("Eva", "Boa noite", "."))

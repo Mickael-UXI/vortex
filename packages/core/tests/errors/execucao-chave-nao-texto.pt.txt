@@ -1,0 +1,4 @@
+Erro de execução em execucao-chave-nao-texto.vx:2:15
+  2 | mostrar(notas[1])
+                    ^
+A chave de um mapa tem de ser um texto, mas é número.

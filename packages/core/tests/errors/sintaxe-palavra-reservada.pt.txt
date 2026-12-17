@@ -1,0 +1,5 @@
+Erro de sintaxe em sintaxe-palavra-reservada.vx:1:10
+  1 | variável se = 3
+               ^^
+'se' é uma palavra reservada e não pode ser usada como nome.
+Dica: Escolhe outro nome.
