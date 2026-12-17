@@ -35,3 +35,24 @@ jobs:
       - run: npm ci
       # format:check, lint, typecheck, tests with coverage thresholds, and build (incl. the playground).
       - run: npm run validate
+
+  # Browser smoke test of the built playground (docs/spec.md D-80). A separate job: it needs a
+  # Chromium, so the `validate` job stays fast and browser-free.
+  e2e:
+    name: Browser test (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @vortex-lang/playground
+      # The version of Playwright is pinned in apps/playground/package.json; `install` fetches the
+      # matching Chromium and the system libraries it needs.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e -w @vortex-lang/playground
