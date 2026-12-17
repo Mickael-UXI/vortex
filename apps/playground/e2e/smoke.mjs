@@ -2,6 +2,7 @@
 // (it needs a browser): run it with `npm run e2e --workspace @vortex-lang/playground` after
 // `npm run build`. It needs Playwright with a Chromium (`require("playwright")` must resolve) and
 // exits with code 1 when any check fails.
+import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { preview } from "vite";
@@ -183,6 +184,41 @@ try {
       "different language",
     );
     await reopened.context.close();
+    await context.close();
+  });
+
+  await check("the program is kept between visits", async () => {
+    const { page, context } = await open(desktop);
+    await setEditor(page, 'mostrar("guardado ✓")');
+    // The program is saved 500 ms after the last change.
+    await page.waitForTimeout(900);
+    await page.reload();
+    await page.waitForSelector("#editor-input");
+    assert((await editorValue(page)) === 'mostrar("guardado ✓")', "the program was not restored");
+    await context.close();
+  });
+
+  await check("a file can be downloaded and opened again", async () => {
+    const { page, context } = await open(desktop);
+    await setEditor(page, 'mostrar("ficheiro")');
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "Descarregar" }).click(),
+    ]);
+    assert(download.suggestedFilename() === "main.vx", `name: ${download.suggestedFilename()}`);
+    const saved = await readFile(await download.path(), "utf8");
+    assert(saved === 'mostrar("ficheiro")', `content: ${saved}`);
+    await page.setInputFiles('input[type="file"]', [
+      {
+        name: "util.vx",
+        mimeType: "text/plain",
+        buffer: Buffer.from("exportar constante x = 1\n"),
+      },
+      { name: "notas.txt", mimeType: "text/plain", buffer: Buffer.from("x") },
+    ]);
+    await page.getByText(/Abertos: util\.vx\./).waitFor();
+    await page.getByText(/notas\.txt: o nome tem de acabar em \.vx/).waitFor();
+    assert((await editorValue(page)) === "exportar constante x = 1\n", "util.vx is not active");
     await context.close();
   });
 

@@ -56,8 +56,9 @@ npm run dev -w @vortex-lang/playground      # servidor de desenvolvimento
 npm run build -w @vortex-lang/playground    # produção em apps/playground/dist
 ```
 
-O teste de browser (`npm run e2e -w @vortex-lang/playground`) usa Playwright e um Chromium já
-instalado; precisa de `npm run build -w @vortex-lang/playground` antes e não corre no `validate`.
+O teste de browser (`npm run e2e -w @vortex-lang/playground`) usa Playwright e corre na CI num _job_
+próprio (D-80). Localmente precisa de `npm run build -w @vortex-lang/playground` antes e de um Chromium:
+`npx playwright install chromium` (no Linux, `--with-deps`). Não faz parte do `npm run validate`.
 
 ## Versões e lançamento
 

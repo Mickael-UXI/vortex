@@ -113,7 +113,7 @@ npm run typecheck      # tsc --noEmit em todos os workspaces
 npm run test:coverage  # Vitest + cobertura v8 com limiares de 90 %
 npm run build          # compila packages/core para dist/
 npm run validate       # todos os anteriores, por ordem
-npm run e2e -w @vortex-lang/playground   # smoke test no Chromium (não faz parte do validate; precisa de Playwright)
+npm run e2e -w @vortex-lang/playground   # smoke test no Chromium (job `e2e` da CI; não faz parte do validate)
 npm run bench          # compila o core e corre scripts/bench.mjs: fibonacci(25) recursivo
 ```
 
@@ -204,7 +204,7 @@ máquina, antes e depois da alteração.
 - **Playground (Fase 10).** Resolve `core` e `sandbox` pelas fontes (`sourceAliases` em
   `apps/playground/vite.config.ts`, `paths` no `tsconfig.json` e alias no `vitest.config.ts` da raiz:
   os três têm de ficar em sincronia). O _smoke test_ de browser (`apps/playground/e2e/smoke.mjs`)
-  usa Playwright e **não** corre no `validate`, que continua sem browser; os testes de unidade e de
+  usa Playwright (`devDependency` com versão exata, D-80), corre no _job_ `e2e` da CI e **não** corre no `validate`, que continua sem browser; os testes de unidade e de
   componentes (jsdom) correm no `validate`.
 - **`sideEffects` do sandbox.** Com `"sideEffects": false` o _bundler_ descartava o `import` só por
   efeito de `web-worker` e o _Worker_ saía vazio (0 kB). O _worker_ chama agora `serveWebWorker(self)`

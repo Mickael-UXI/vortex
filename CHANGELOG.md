@@ -7,6 +7,10 @@ a versão segue [SemVer](https://semver.org/lang/pt-BR/).
 
 - CI também em Windows (D-76).
 - Teste de robustez com 1500 programas gerados (D-77).
+- Playground: o programa fica guardado no browser entre visitas (D-78) e podes descarregar o ficheiro ativo e abrir ficheiros `.vx` (D-79).
+- CI: o teste de browser (Playwright, Chromium) corre num _job_ próprio (D-80).
+- Parser: uma chave de mapa sem aspas dá um só erro, em vez de um erro verdadeiro e outro falso (D-81).
+- Dicas em português com tratamento por "tu" (`Dá`, `põe-no`, `usa`).
 
 ## [0.1.0]
 

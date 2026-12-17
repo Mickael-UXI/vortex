@@ -126,7 +126,13 @@ export default tseslint.config(
     // The browser smoke test runs in Node, and its `page.evaluate` callbacks run in the page.
     files: ["apps/playground/e2e/**/*.mjs"],
     languageOptions: {
-      globals: { process: "readonly", document: "readonly", window: "readonly", fetch: "readonly" },
+      globals: {
+        process: "readonly",
+        document: "readonly",
+        window: "readonly",
+        fetch: "readonly",
+        Buffer: "readonly",
+      },
     },
   },
   prettier,
